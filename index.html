@@ -1,1 +1,291 @@
-<!DOCTYPE html><html data-theme="dark" lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tether — 原生 macOS 终端、SFTP 与数据库一体化工作台</title><link id="fav" rel="icon" href="icon-dark.png"><style>:root[data-theme=dark]{--bg:#090a0d;--nav:rgba(9,10,13,.78);--card:#111318;--card2:#161920;--bd:rgba(255,255,255,.08);--hi:rgba(255,255,255,.06);--fg:#f4f6fa;--sub:#8f98a6;--muted:#5c6472;--btn:#f4f6fa;--bfg:#090a0d;--acc:#3b82f6;--gold:#e5b55c;--grid:rgba(255,255,255,.03);--glow:rgba(59,130,246,.18)}:root[data-theme=light]{--bg:#f6f7f9;--nav:rgba(246,247,249,.82);--card:#ffffff;--card2:#f0f2f6;--bd:rgba(15,23,42,.09);--hi:rgba(255,255,255,.9);--fg:#0f172a;--sub:#475569;--muted:#94a3b8;--btn:#0f172a;--bfg:#ffffff;--acc:#2563eb;--gold:#b47b1e;--grid:rgba(15,23,42,.035);--glow:rgba(37,99,235,.10)}*{box-sizing:border-box;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:36px 36px}.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:var(--nav);border-bottom:1px solid var(--bd)}.nav-in,.sec{max-width:1060px;margin:0 auto;padding:0 24px}.nav-in{height:58px;display:flex;align-items:center;justify-content:space-between}.links{display:flex;gap:24px}.links a{color:var(--sub);text-decoration:none;font-size:13px;font-weight:500;transition:.15s}.links a:hover{color:var(--fg)}.btn{background:var(--btn);color:var(--bfg);border:1px solid transparent;padding:10px 20px;border-radius:10px;font-size:13.5px;font-weight:600;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s}.btn:hover{opacity:.92;transform:translateY(-1px)}.ghost{background:var(--card);color:var(--fg);border-color:var(--bd);box-shadow:inset 0 1px 0 var(--hi)}.sm{padding:6px 12px;font-size:12px;border-radius:8px}.hero{padding:76px 24px 40px;text-align:center;background:radial-gradient(ellipse 65% 42% at 50% 0%,var(--glow),transparent)}.badge{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:99px;background:var(--card);border:1px solid var(--bd);box-shadow:inset 0 1px 0 var(--hi);font-size:12px;color:var(--sub);margin-bottom:22px}.dot-g{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981}h1{font-size:clamp(34px,5.2vw,56px);line-height:1.1;letter-spacing:-.035em;font-weight:750;margin:0 auto 18px;max-width:800px}.grad{background:linear-gradient(180deg,var(--fg) 40%,var(--sub));-webkit-background-clip:text;-webkit-text-fill-color:transparent}.lead{font-size:17px;color:var(--sub);max-width:600px;margin:0 auto 30px;font-weight:400}.brew{display:inline-flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bd);box-shadow:inset 0 1px 0 var(--hi);padding:9px 14px 9px 16px;border-radius:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;margin-top:18px}.pills{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:24px;font-size:12px;color:var(--muted)}</style></head><body><div class="nav"><div class="nav-in"><a href="#" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font-weight:700;font-size:15px;letter-spacing:-.01em"><img id="brandLogo" src="icon-dark.png" style="width:26px;height:26px;border-radius:6px">Tether</a><div class="links"><a href="#preview" data-i18n="n1">工作台预览</a><a href="#features" data-i18n="n2">核心能力</a><a href="#compare" data-i18n="n3">性能对比</a><a href="#pricing" data-i18n="n4">版本方案</a><a href="#faq" data-i18n="n5">常见问题</a></div><div style="display:flex;gap:8px"><button class="btn ghost sm" onclick="toggleLang()" id="lgBtn">EN</button><button class="btn ghost sm" onclick="toggleTheme()" id="thBtn">浅色</button><a class="btn sm" href="https://github.com" data-i18n="dl">下载 v0.1.0</a></div></div></div><div class="hero"><div class="badge"><span class="dot-g"></span>v0.1.0 · macOS 13 / 14 / 15 Universal</div><h1><span class="grad" data-i18n="h1">快如闪电的原生 macOS 运维工作台</span></h1><p class="lead" data-i18n="sub">将本地终端、SSH 多分屏广播、SFTP 双栏文件编辑与轻量数据库查询融为一体。纯 SwiftUI 界面 + Rust 底层引擎，告别套壳卡顿。</p><div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap"><a class="btn" href="https://github.com" data-i18n="cta1">免费下载 macOS 版 (.dmg)</a><a class="btn ghost" href="https://github.com" target="_blank" data-i18n="cta2">GitHub 仓库</a></div><div><div class="brew"><span style="color:var(--acc);font-weight:700">$</span><span>brew install --cask slove/tap/tether</span><button class="btn ghost sm" style="padding:4px 10px" onclick="copyBrew(this)" data-i18n="cp">复制</button></div></div><div class="pills"><span data-i18n="p1">✓ SwiftUI + Rust 原生双引擎</span><span data-i18n="p2">✓ Apple Silicon & Intel 通用</span><span data-i18n="p3">✓ 零遥测本地密钥安全</span><span data-i18n="p4">✓ 免费版永久可用</span></div></div><style>.win{max-width:1010px;margin:10px auto 84px;background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;box-shadow:0 28px 70px -20px rgba(0,0,0,.55),inset 0 1px 0 var(--hi)}.wbar{height:44px;background:var(--card2);border-bottom:1px solid var(--bd);padding:0 16px;display:flex;align-items:center;justify-content:space-between}.dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%;display:block}.wtabs{display:flex;gap:6px}.wtab{background:transparent;border:1px solid transparent;color:var(--sub);padding:5px 13px;border-radius:7px;font-size:12px;font-weight:500;cursor:pointer;transition:.15s}.wtab.on{background:var(--card);border-color:var(--bd);color:var(--fg);font-weight:600;box-shadow:inset 0 1px 0 var(--hi)}.wmain{display:grid;grid-template-columns:200px 1fr;min-height:310px}.wside{background:var(--card2);border-right:1px solid var(--bd);padding:14px 10px;font-size:12px}.sitem{padding:7px 10px;border-radius:7px;color:var(--sub);display:flex;align-items:center;gap:8px;margin-bottom:4px}.sitem.on{background:var(--card);color:var(--fg);font-weight:600;border:1px solid var(--bd)}.wbody{padding:18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pane{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:15px}.cur{display:inline-block;width:7px;height:14px;background:var(--acc);vertical-align:middle;animation:blink 1s infinite}@keyframes blink{50%{opacity:0}}.stbar{height:32px;background:var(--card2);border-top:1px solid var(--bd);padding:0 16px;display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--sub);font-family:ui-monospace,monospace}@media(max-width:760px){.wmain,.split{grid-template-columns:1fr}.wside,.links{display:none}}</style><div id="preview" class="sec"><div class="win"><div class="wbar"><div class="dots"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></div><div class="wtabs"><button class="wtab on" onclick="showView(0,this)" data-i18n="t1">1. 多分屏广播终端</button><button class="wtab" onclick="showView(1,this)" data-i18n="t2">2. SFTP 双栏与在线编辑</button><button class="wtab" onclick="showView(2,this)" data-i18n="t3">3. 数据库工作区</button></div><span style="font-size:11px;color:var(--muted)">SwiftUI + Rust</span></div><div class="wmain"><div class="wside"><div style="font-size:10.5px;color:var(--muted);padding:0 10px 8px;font-weight:600">NODES &amp; WORKSPACE</div><div class="sitem on"><span class="dot-g"></span>prod-sg-01</div><div class="sitem"><span class="dot-g"></span>win-build-02</div><div class="sitem"><span style="width:7px;height:7px;border-radius:50%;background:#3b82f6"></span>pg-primary</div><div class="sitem"><span style="width:7px;height:7px;border-radius:50%;background:var(--muted)"></span>local-zsh</div></div><div id="v0" class="wbody"><div style="margin-bottom:12px;color:#10b981;font-size:11.5px">● BROADCAST SYNC ON · Linux + Windows Cross-OS Translation Active</div><div class="split"><div class="pane"><div style="color:var(--sub);margin-bottom:10px;font-size:11.5px">root@prod-sg-01 · Ubuntu 24.04</div><span style="color:#38bdf8">~/tether</span> $ docker compose up -d<br><span style="color:#10b981">[+] Running 3/3 · Container api Started (0.4s)</span><br><span style="color:#38bdf8">~/tether</span> $ <span class="cur"></span></div><div class="pane"><div style="color:var(--sub);margin-bottom:10px;font-size:11.5px">admin@win-build-02 · Windows Server</div><span style="color:#a78bfa">PS C:	ether&gt;</span> Restart-Service tether-agent<br><span style="color:#60a5fa">Status: Running · Auto-translated from broadcast</span></div></div></div><div id="v1" class="wbody" style="display:none"><div class="split"><div class="pane"><div style="color:var(--sub);margin-bottom:10px;font-size:11.5px">Remote · /etc/nginx/conf.d/</div>drwxr-xr-x  default.conf<br><span style="color:var(--gold)">-rw-r--r--  tether.conf  (双击在线编辑)</span><br>-rw-r--r--  ssl-params.conf</div><div class="pane"><div style="color:#10b981;margin-bottom:10px;font-size:11.5px">Inline Editor · tether.conf (已同步)</div>server {<br>&nbsp;&nbsp;listen 443 ssl http2;<br>&nbsp;&nbsp;server_name api.tether.dev;<br>}</div></div></div><div id="v2" class="wbody" style="display:none"><div class="split"><div class="pane"><div style="color:var(--sub);margin-bottom:10px;font-size:11.5px">PostgreSQL · prod-db (5432)</div><span style="color:#60a5fa">SELECT</span> id, email, plan <span style="color:#60a5fa">FROM</span> licenses LIMIT 3;<br><span style="color:#10b981">✓ 3 rows in 4.2 ms · Safe-SQL Guard ON</span></div><div class="pane"><div style="color:var(--sub);margin-bottom:10px;font-size:11.5px">Result Grid</div>1 | alex@dev.io   | lifetime<br>2 | sara@ops.co   | annual<br>3 | mike@cloud.sh | trial</div></div></div></div><div class="stbar"><span>● SSH-2.0 · prod-sg-01 · 18 ms · UTF-8</span><span>CPU 12% · RAM 1.4/8.0 GB · Disk 48 GB Free</span></div></div></div><style>.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0 84px}.bcard{background:var(--card);border:1px solid var(--bd);box-shadow:inset 0 1px 0 var(--hi);border-radius:16px;padding:24px;transition:.2s}.bcard:hover{border-color:rgba(59,130,246,.4);transform:translateY(-2px)}.bcard.w2{grid-column:span 2}.bcard h3{margin:0 0 8px;font-size:16px}.bcard p{margin:0;color:var(--sub);font-size:13.5px;line-height:1.6}.cmp{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;margin:24px 0 84px;font-size:13.5px}.cmp th,.cmp td{padding:15px 20px;border-bottom:1px solid var(--bd);text-align:left}.cmp th{background:var(--card2);color:var(--sub);font-weight:600}@media(max-width:760px){.bento{grid-template-columns:1fr}.bcard.w2{grid-column:span 1}}</style><div id="features" class="sec"><h2 style="font-size:28px;margin:0 0 8px" data-i18n="fh">为高频开发者打造的原生生产力引擎</h2><p style="color:var(--sub);margin:0" data-i18n="fs">每一处交互都经过减法设计，只保留写代码与排查服务器真正需要的能力。</p><div class="bento"><div class="bcard w2"><div style="width:36px;height:36px;border-radius:9px;background:var(--card2);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;margin-bottom:14px;color:var(--acc)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><h3 data-i18n="b1t">SwiftUI + Rust 原生双引擎架构</h3><p data-i18n="b1d">纯原生 SwiftUI 渲染搭配 Rust 底层异步并发，冷启动低于 0.2 秒，日常内存占用仅 ~42 MB，同时开启十几个 SSH 会话依然丝滑不掉帧。</p></div><div class="bcard"><div style="width:36px;height:36px;border-radius:9px;background:var(--card2);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;margin-bottom:14px;color:var(--acc)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6M12 19h8"/></svg></div><h3 data-i18n="b2t">跨系统智能指令广播</h3><p data-i18n="b2d">多分屏同步输入命令，自动识别 Linux 与 Windows 节点并转译基础系统指令。</p></div><div class="bcard"><div style="width:36px;height:36px;border-radius:9px;background:var(--card2);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;margin-bottom:14px;color:var(--acc)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div><h3 data-i18n="b3t">SFTP 双栏与内联编辑</h3><p data-i18n="b3d">树状与双栏视图随心切换，双击 Nginx / JSON / YAML 配置文件直接编辑保存。</p></div><div class="bcard w2"><div style="width:36px;height:36px;border-radius:9px;background:var(--card2);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;margin-bottom:14px;color:var(--acc)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a9 3 0 1 0 0 6 9 3 0 1 0 0-6zM3 5v14a9 3 0 0 0 18 0V5"/></svg></div><h3 data-i18n="b4t">四合一轻量数据库工作区（含高危 SQL 拦截）</h3><p data-i18n="b4d">无需再单独启动笨重的数据库客户端。内置 PostgreSQL、MySQL、SQLite 与 Redis 极速查询，执行 DELETE / DROP 等高危语句前自动二次确认防误操作。</p></div><div class="bcard"><div style="width:36px;height:36px;border-radius:9px;background:var(--card2);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;margin-bottom:14px;color:var(--acc)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h3 data-i18n="b5t">底部低功耗服务器探针</h3><p data-i18n="b5d">无侵入采集网络延迟、CPU、内存与磁盘余量，不额外占用服务器资源。</p></div><div class="bcard w2"><div style="width:36px;height:36px;border-radius:9px;background:var(--card2);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;margin-bottom:14px;color:var(--acc)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3 data-i18n="b6t">零冗余、零遥测、本地私钥安全隔离</h3><p data-i18n="b6d">无团队臃肿杂项、无任何后台数据上传，SSH 密钥与连接配置全部本地安全加密保存。</p></div></div></div><div id="compare" class="sec"><h2 style="font-size:28px;margin:0 0 8px" data-i18n="ch">为什么选择 Tether？</h2><table class="cmp"><thead><tr><th data-i18n="c1">对比维度</th><th style="color:var(--fg)">Tether (原生)</th><th data-i18n="c2">传统三件套组合</th><th data-i18n="c3">Electron 跨平台工具</th></tr></thead><tbody><tr><td data-i18n="r1">日常内存占用</td><td style="color:#10b981;font-weight:600">~42 MB</td><td>650 MB+</td><td>450 MB - 1.2 GB</td></tr><tr><td data-i18n="r2">冷启动耗时</td><td style="color:#10b981;font-weight:600">&lt; 0.2 秒</td><td>需分别启动 3 个软件</td><td>1.5 - 3 秒</td></tr><tr><td data-i18n="r3">终端 + SFTP + 数据库</td><td style="color:#10b981;font-weight:600">✓ 原生一体化</td><td>需频繁切换窗口</td><td>通常缺少数据库</td></tr><tr><td data-i18n="r4">授权模式</td><td style="color:var(--gold);font-weight:600">免费 + ¥68/年 或 ¥168 买断</td><td>多款独立付费 ($100+)</td><td>高昂按年订阅制</td></tr></tbody></table></div><style>.plans{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:28px 0 84px}.pcard{background:var(--card);border:1px solid var(--bd);box-shadow:inset 0 1px 0 var(--hi);border-radius:16px;padding:28px;position:relative}.pcard.pro{border-color:rgba(229,181,92,.55);background:linear-gradient(180deg,rgba(229,181,92,.06),var(--card) 45%)}.pill-pro{position:absolute;top:24px;right:24px;background:rgba(229,181,92,.16);color:var(--gold);padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:600}.pcard ul{padding-left:18px;color:var(--sub);font-size:13.5px;line-height:2.1;margin:0}.faq details{background:var(--card);border:1px solid var(--bd);box-shadow:inset 0 1px 0 var(--hi);border-radius:12px;padding:16px 20px;margin-bottom:10px;cursor:pointer}.faq summary{font-weight:600;font-size:14.5px}.faq p{margin:10px 0 0;color:var(--sub);font-size:13.5px}.cta-box{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--bd);box-shadow:inset 0 1px 0 var(--hi);border-radius:18px;padding:42px 28px;text-align:center;margin:72px 0 48px}.foot{border-top:1px solid var(--bd);padding:30px 24px;text-align:center;color:var(--muted);font-size:12.5px}@media(max-width:720px){.plans{grid-template-columns:1fr}}</style><div id="pricing" class="sec"><h2 style="font-size:28px;margin:0 0 8px" data-i18n="ph">清晰透明的方案选择</h2><div class="plans"><div class="pcard"><div style="font-weight:700;font-size:18px">Tether Free</div><div style="font-size:30px;font-weight:750;margin:8px 0 16px">¥0 <span style="font-size:13px;color:var(--sub);font-weight:400">永久免费</span></div><ul><li>本地终端与基础分屏标签页</li><li>单节点基础 SSH 连接</li><li>浅色与暗黑自适应原生界面</li><li>完整本地密钥安全隔离</li></ul></div><div class="pcard pro"><span class="pill-pro">推荐方案</span><div style="font-weight:700;font-size:18px;color:var(--gold)">Tether Pro</div><div style="font-size:30px;font-weight:750;margin:8px 0 16px">¥68<span style="font-size:13px;color:var(--sub);font-weight:400">/年 或 ¥168 终身买断</span></div><ul><li>多节点无限连接管理与跨系统指令广播</li><li>SFTP 树状与双栏文件互传及内联编辑</li><li>PostgreSQL / MySQL / SQLite / Redis 工作区</li><li>低功耗实时服务器探针与高危 SQL 拦截</li></ul></div></div></div><div id="faq" class="sec faq"><h2 style="font-size:28px;margin:0 0 18px" data-i18n="qh">常见问题</h2><details open><summary>首次打开提示「无法验证开发者」怎么办？</summary><p>推荐使用 Homebrew 安装（brew install --cask slove/tap/tether），安装时会自动解除隔离；若手动下载 DMG 拖入应用程序后遇到系统提示，在终端运行 xattr -cr /Applications/Tether.app 即可正常打开。</p></details><details><summary>购买 Pro 后支持换新 Mac 电脑吗？</summary><p>支持。每个 Pro 激活码绑定一台 Mac 硬件指纹，换新电脑前只需在旧 Mac 的 Pro 窗口点击「取消激活并解绑」，即可在新 Mac 上无缝重新激活。</p></details><details><summary>我的 SSH 密钥和数据库密码会上传到云端吗？</summary><p>完全不会。Tether 采用零遥测架构，所有服务器配置、SSH 私钥与数据库连接信息均加密保存在你的本机系统中。</p></details></div><div class="sec"><div class="cta-box"><h2 style="font-size:26px;margin:0 0 10px">准备好体验原生速度了吗？</h2><p style="color:var(--sub);margin:0 0 22px">免费下载 Tether，10 秒内连接你的第一台服务器。</p><a class="btn" href="https://github.com">立即下载 Tether v0.1.0 (.dmg)</a></div></div><div class="foot">© 2026 Tether · Built with SwiftUI &amp; Rust for macOS</div>
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tether — Native macOS Terminal, SFTP & Database Workspace</title>
+  <style>
+    :root[data-theme="dark"] {
+      --bg: #0e1013; --bg-elev: #15181d; --card: #181b20; --card-hover: #1e2229;
+      --sidebar: #131519; --border: rgba(255,255,255,0.08); --border-strong: rgba(255,255,255,0.15);
+      --text: #f3f5f8; --sub: #9ba3b0; --muted: #646c78;
+      --solid-bg: #f3f5f8; --solid-fg: #0e1013;
+      --glow: radial-gradient(60% 50% at 50% 0%, rgba(120,145,185,0.14) 0%, rgba(14,16,19,0) 100%);
+      --term-bg: #111317; --green: #34d399; --accent: #60a5fa;
+    }
+    :root[data-theme="light"] {
+      --bg: #f6f7f9; --bg-elev: #ffffff; --card: #ffffff; --card-hover: #f0f2f5;
+      --sidebar: #eef0f4; --border: rgba(15,23,42,0.08); --border-strong: rgba(15,23,42,0.16);
+      --text: #111418; --sub: #525b68; --muted: #8892a0;
+      --solid-bg: #181b20; --solid-fg: #ffffff;
+      --glow: radial-gradient(60% 50% at 50% 0%, rgba(100,116,139,0.10) 0%, rgba(246,247,249,0) 100%);
+      --term-bg: #fafbfc; --green: #10b981; --accent: #2563eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+      -webkit-font-smoothing: antialiased; transition: background .25s, color .25s;
+    }
+    .hero-bg { background-image: var(--glow); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { height: 60px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+    .app-icon {
+      width: 26px; height: 26px; border-radius: 7px; background: var(--solid-bg); color: var(--solid-fg);
+      display: grid; place-items: center; font-family: ui-monospace, monospace; font-weight: 700; font-size: 13px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 13px; color: var(--sub); }
+    .nav-links a { color: inherit; text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      height: 32px; padding: 0 13px; border-radius: 8px; font-size: 12.5px; font-weight: 500;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+      transition: all .15s;
+    }
+    .btn:hover { border-color: var(--border-strong); background: var(--card-hover); }
+    .btn.solid { background: var(--solid-bg); color: var(--solid-fg); border-color: transparent; }
+    .btn.solid:hover { opacity: 0.9; }
+    .hero { padding: 72px 0 40px; text-align: center; }
+    .pill-tag {
+      display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 99px;
+      border: 1px solid var(--border); background: var(--card); font-size: 12px; color: var(--sub);
+      margin-bottom: 20px;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+    h1 {
+      font-size: clamp(32px, 5vw, 50px); font-weight: 700; letter-spacing: -0.03em;
+      line-height: 1.15; max-width: 760px; margin: 0 auto 16px;
+    }
+    .hero-sub { font-size: 16px; color: var(--sub); max-width: 600px; margin: 0 auto 30px; }
+    .hero-cta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .hero-cta .btn { height: 42px; padding: 0 22px; font-size: 13.5px; border-radius: 10px; }
+    .cmd-bar {
+      margin: 22px auto 0; max-width: 440px; height: 38px; padding: 0 8px 0 14px;
+      border-radius: 9px; border: 1px solid var(--border); background: var(--card);
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--sub);
+    }
+    /* Interactive App Window Showcase */
+    .stage-tabs { display: flex; justify-content: center; gap: 6px; margin: 40px 0 16px; }
+    .stage-tab {
+      height: 30px; padding: 0 14px; border-radius: 7px; font-size: 12px; font-weight: 500;
+      border: 1px solid transparent; background: transparent; color: var(--sub); cursor: pointer;
+    }
+    .stage-tab.active { background: var(--card); border-color: var(--border); color: var(--text); }
+    .mac-window {
+      border: 1px solid var(--border-strong); border-radius: 14px; overflow: hidden;
+      background: var(--term-bg); text-align: left;
+    }
+    .mac-titlebar {
+      height: 38px; background: var(--sidebar); border-bottom: 1px solid var(--border);
+      padding: 0 14px; display: flex; align-items: center; gap: 14px;
+    }
+    .traffic { display: flex; gap: 7px; }
+    .traffic span { width: 11px; height: 11px; border-radius: 50%; }
+    .win-tabs { display: flex; gap: 6px; font-size: 11.5px; }
+    .win-tab {
+      padding: 4px 10px; border-radius: 6px; color: var(--sub);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .win-tab.active { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .mac-body { display: grid; grid-template-columns: 210px 1fr; min-height: 380px; }
+    .mac-side {
+      background: var(--sidebar); border-right: 1px solid var(--border); padding: 12px 10px;
+      display: flex; flex-direction: column; gap: 6px; font-size: 12px;
+    }
+    .side-group { font-size: 10.5px; color: var(--muted); padding: 6px 8px 2px; font-weight: 600; }
+    .side-item {
+      padding: 7px 9px; border-radius: 7px; color: var(--sub);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .side-item.active { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .mac-main { padding: 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; height: 100%; }
+    .pane-box {
+      border: 1px solid var(--border); border-radius: 9px; background: var(--bg-elev);
+      padding: 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .pane-head {
+      font-size: 11px; color: var(--sub); padding-bottom: 8px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between;
+    }
+    .mac-status {
+      height: 28px; background: var(--sidebar); border-top: 1px solid var(--border);
+      padding: 0 14px; display: flex; align-items: center; justify-content: space-between;
+      font-family: ui-monospace, monospace; font-size: 11px; color: var(--sub);
+    }
+    @media (max-width: 760px) {
+      .mac-body { grid-template-columns: 1fr; }
+      .mac-side { display: none; }
+      .split-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+<link id="fav" rel="icon" href="icon-dark.png"></head>
+<body>
+  <nav>
+    <div class="wrap nav-inner">
+      <div class="brand">
+        <div class="app-icon">&gt;_</div>
+        <span>Tether</span>
+        <span style="font-size:11px;color:var(--muted);font-family:monospace;">v0.1.0</span>
+      </div>
+      <div class="nav-links">
+        <a href="#features" data-zh="核心特性" data-en="Features">核心特性</a>
+        <a href="#pricing" data-zh="免费与 Pro" data-en="Pricing">免费与 Pro</a>
+        <a href="#install" data-zh="安装指南" data-en="Install">安装指南</a>
+      </div>
+      <div class="nav-right">
+        <button class="btn" onclick="toggleLang()" id="langBtn">EN</button>
+        <button class="btn" onclick="toggleTheme()" id="themeBtn" data-zh="浅色" data-en="Light">浅色</button>
+        <a class="btn solid" href="https://github.com" data-zh="下载 DMG" data-en="Download">下载 DMG</a>
+      </div>
+    </div>
+  </nav>
+  <div class="hero-bg">
+    <section class="wrap hero">
+      <div class="pill-tag"><span class="dot"></span><span data-zh="SwiftUI + Rust 双引擎 · 支持 macOS 13 / 14 / 15" data-en="Native SwiftUI + Rust Engine · macOS 13 / 14 / 15">SwiftUI + Rust 双引擎 · 支持 macOS 13 / 14 / 15</span></div>
+      <h1 data-zh="克制、极简、原生速度的 macOS 运维工作台" data-en="A Minimalist, Native-Speed macOS Ops Workspace">克制、极简、原生速度的 macOS 运维工作台</h1>
+      <p class="hero-sub" data-zh="将本地终端、SSH 多窗格跨系统广播、SFTP 双栏传输与数据库管理融入同一套无阴影极细描边界面。" data-en="Unify local shell, cross-OS split broadcast, dual-pane SFTP, and database tools in one flat workspace.">将本地终端、SSH 多窗格跨系统广播、SFTP 双栏传输与数据库管理融入同一套无阴影极细描边界面。</p>
+      <div class="hero-cta">
+        <a class="btn solid" href="https://github.com" data-zh="下载 Tether-0.1.0.dmg" data-en="Download Tether-0.1.0.dmg">下载 Tether-0.1.0.dmg</a>
+        <a class="btn" href="#pricing" data-zh="获取 Tether Pro 激活码" data-en="Get Tether Pro License">获取 Tether Pro 激活码</a>
+      </div>
+      <div class="cmd-bar">
+        <span id="fixCmd">xattr -cr /Applications/Tether.app</span>
+        <button class="btn" style="height:26px;font-size:11px;padding:0 10px;" onclick="copyCmd()" id="copyBtn" data-zh="复制命令" data-en="Copy">复制命令</button>
+      </div>
+      <div class="stage-tabs">
+        <button class="stage-tab active" onclick="switchStage('split', this)" data-zh="SSH 分屏与广播" data-en="SSH Split & Broadcast">SSH 分屏与广播</button>
+        <button class="stage-tab" onclick="switchStage('sftp', this)" data-zh="SFTP 双栏传输" data-en="SFTP Transfer">SFTP 双栏传输</button>
+        <button class="stage-tab" onclick="switchStage('db', this)" data-zh="数据库工作区" data-en="Database">数据库工作区</button>
+      </div>
+      <div class="mac-window">
+        <div class="mac-titlebar">
+          <div class="traffic"><span style="background:#ff5f56"></span><span style="background:#ffbd2e"></span><span style="background:#27c93f"></span></div>
+          <div class="win-tabs"><div class="win-tab active" id="winTabTitle">Prod Cluster · Split (2)</div><div class="win-tab">Local · zsh</div></div>
+        </div>
+        <div class="mac-body">
+          <div class="mac-side">
+            <div class="side-group" data-zh="本地会话" data-en="LOCAL">本地会话</div>
+            <div class="side-item"><span>Local Shell</span><span style="font-size:10px;color:var(--muted)">zsh</span></div>
+            <div class="side-group" data-zh="远程服务器" data-en="REMOTE">远程服务器</div>
+            <div class="side-item active"><span>Prod-SG-01</span><span style="font-size:10px;color:var(--green)">11ms</span></div>
+            <div class="side-item"><span>Win-Build-02</span><span style="font-size:10px;color:var(--green)">24ms</span></div>
+            <div class="side-group" data-zh="传输与数据" data-en="TRANSFER & DB">传输与数据</div>
+            <div class="side-item"><span>SFTP Assets</span><span style="font-size:10px;color:var(--muted)">SFTP</span></div>
+            <div class="side-item"><span>Postgres Core</span><span style="font-size:10px;color:var(--muted)">PG</span></div>
+          </div>
+          <div class="mac-main" id="stageViewport"></div>
+        </div>
+        <div class="mac-status">
+          <span>Prod-SG-01 | ubuntu@10.0.12.8:22 | 11 ms</span>
+          <span>CPU 14% | MEM 3.8/16.0G | DISK 48G</span>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section class="wrap" id="features" style="padding-top:44px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;">
+        <h3 style="font-size:14px;margin-bottom:6px;" data-zh="SwiftUI + Rust 双引擎" data-en="SwiftUI + Rust Core">SwiftUI + Rust 双引擎</h3>
+        <p style="font-size:12.5px;color:var(--sub);" data-zh="零 Electron 内存膨胀，原生 120Hz 渲染与 Rust 异步并发连接。" data-en="Zero Electron overhead. Native rendering with async Rust networking.">零 Electron 内存膨胀，原生 120Hz 渲染与 Rust 异步并发连接。</p>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;">
+        <h3 style="font-size:14px;margin-bottom:6px;" data-zh="智能跨系统广播" data-en="Smart Cross-OS Broadcast">智能跨系统广播</h3>
+        <p style="font-size:12.5px;color:var(--sub);" data-zh="向 Linux 与 Windows 窗格同步广播命令时自动转换指令差异。" data-en="Broadcast across Linux & Windows panes with automatic command adaptation.">向 Linux 与 Windows 窗格同步广播命令时自动转换指令差异。</p>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;">
+        <h3 style="font-size:14px;margin-bottom:6px;" data-zh="SFTP 双栏与在线编辑" data-en="Dual-Pane SFTP & Edit">SFTP 双栏与在线编辑</h3>
+        <p style="font-size:12.5px;color:var(--sub);" data-zh="支持拖拽传输，双击远端配置文件直接内置编辑并秒级保存。" data-en="Drag-and-drop transfers and direct inline editing for remote files.">支持拖拽传输，双击远端配置文件直接内置编辑并秒级保存。</p>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;">
+        <h3 style="font-size:14px;margin-bottom:6px;" data-zh="轻量数据库工作区" data-en="Database Workspace">轻量数据库工作区</h3>
+        <p style="font-size:12.5px;color:var(--sub);" data-zh="支持 PostgreSQL、MySQL、SQLite 与 Redis 快速查询与高危拦截。" data-en="PostgreSQL, MySQL, SQLite & Redis browser with destructive SQL protection.">支持 PostgreSQL、MySQL、SQLite 与 Redis 快速查询与高危拦截。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="pricing" style="padding:48px 0;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;">
+        <div style="font-size:13px;color:var(--sub);font-weight:600;" data-zh="免费版 · Free" data-en="Free Plan">免费版 · Free</div>
+        <div style="font-size:28px;font-weight:700;margin:8px 0 14px;">¥0</div>
+        <div style="font-size:13px;color:var(--sub);line-height:2;margin-bottom:18px;">
+          <div data-zh="✓ 最多保存 3 个会话配置" data-en="✓ Up to 3 saved sessions">✓ 最多保存 3 个会话配置</div>
+          <div data-zh="✓ 完整本地终端与 SSH 连接" data-en="✓ Full Local Shell & SSH">✓ 完整本地终端与 SSH 连接</div>
+          <div data-zh="✓ 基础 SFTP 双向文件传输" data-en="✓ Basic SFTP file transfers">✓ 基础 SFTP 双向文件传输</div>
+        </div>
+        <a class="btn" style="width:100%;justify-content:center;height:36px;" href="https://github.com" data-zh="免费下载体验" data-en="Download Free">免费下载体验</a>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border-strong);border-radius:14px;padding:22px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:13px;font-weight:600;">Tether Pro</span>
+          <span style="font-size:11px;padding:2px 8px;border-radius:5px;background:var(--solid-bg);color:var(--solid-fg);font-weight:600;" data-zh="推荐" data-en="PRO">推荐</span>
+        </div>
+        <div style="font-size:26px;font-weight:700;margin:8px 0 14px;" data-zh="¥68/年 · ¥168买断" data-en="$9.99/yr · $24.99 Lifetime">¥68/年 · ¥168买断</div>
+        <div style="font-size:13px;color:var(--text);line-height:2;margin-bottom:18px;">
+          <div data-zh="✓ 无限会话配置与多标签克隆" data-en="✓ Unlimited sessions & tab cloning">✓ 无限会话配置与多标签克隆</div>
+          <div data-zh="✓ 多窗格分屏与跨系统智能广播" data-en="✓ Multi-pane split & smart broadcast">✓ 多窗格分屏与跨系统智能广播</div>
+          <div data-zh="✓ 数据库工作区与 SFTP 在线编辑" data-en="✓ Database workspace & SFTP editor">✓ 数据库工作区与 SFTP 在线编辑</div>
+          <div data-zh="✓ 含未来 iPad / iPhone 通用版授权" data-en="✓ Includes future iPad & iPhone access">✓ 含未来 iPad / iPhone 通用版授权</div>
+        </div>
+        <a class="btn solid" style="width:100%;justify-content:center;height:36px;" href="https://github.com" data-zh="购买 Pro 激活码" data-en="Get Pro License">购买 Pro 激活码</a>
+      </div>
+    </div>
+  </section>
+
+  <footer id="install" style="border-top:1px solid var(--border);padding:24px 0;font-size:12px;color:var(--muted);">
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <span>© 2026 Tether · SwiftUI & Rust</span>
+      <span data-zh="首次打开如遇提示，终端执行: xattr -cr /Applications/Tether.app" data-en="First launch fix: xattr -cr /Applications/Tether.app">首次打开如遇提示，终端执行: xattr -cr /Applications/Tether.app</span>
+    </div>
+  </footer>
+
+  <script>
+    const stages = {
+      split: '<div class="split-grid"><div class="pane-box"><div class="pane-head"><span>1 · Prod-SG-01 (Linux)</span><span style="color:var(--green)">BROADCAST</span></div><div style="color:var(--sub)">ubuntu@prod:~$ ls -la</div><div style="color:var(--muted)">drwxr-xr-x 4 www-data 4096<br>-rwxr-xr-x 1 tether-worker</div></div><div class="pane-box"><div class="pane-head"><span>2 · Win-Build-02 (Windows)</span><span style="color:var(--accent)">ADAPTED: dir</span></div><div style="color:var(--sub)">PS C:\\Builds&gt; dir</div><div style="color:var(--muted)">-a---- 2026/12/07 tether.exe</div></div></div>',
+      sftp: '<div class="split-grid"><div class="pane-box"><div class="pane-head"><span>LOCAL · ~/Tether</span><span>2 items</span></div><div>Tether-0.1.0.dmg (24.6 MB)</div><div style="color:var(--sub)">config.toml (1.2 KB)</div></div><div class="pane-box"><div class="pane-head"><span>REMOTE · /etc/nginx</span><span style="color:var(--green)">CONNECTED</span></div><div>tether.conf [Inline Edit]</div><div style="color:var(--sub)">ssl-params.conf (840 B)</div></div></div>',
+      db: '<div class="pane-box" style="height:100%"><div class="pane-head"><span>PostgreSQL 16 · prod_db</span><span style="color:var(--green)">3 rows (3ms)</span></div><div style="color:var(--accent)">SELECT id, plan, region FROM workspaces LIMIT 3;</div><div style="color:var(--sub)">1 | pro_lifetime | ap-southeast-1<br>2 | pro_annual   | us-west-2<br>3 | free         | ap-northeast-1</div></div>'
+    };
+    function switchStage(k, b) {
+      document.querySelectorAll(".stage-tab").forEach(t => t.classList.remove("active"));
+      b.classList.add("active");
+      document.getElementById("stageViewport").innerHTML = stages[k];
+    }
+    switchStage("split", document.querySelector(".stage-tab"));
+    function toggleTheme() {
+      const r = document.documentElement;
+      r.setAttribute("data-theme", r.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      applyI18n(r.getAttribute("data-lang"));
+    }
+    function toggleLang() {
+      const r = document.documentElement;
+      const n = r.getAttribute("data-lang") === "zh" ? "en" : "zh";
+      r.setAttribute("data-lang", n);
+      document.getElementById("langBtn").innerText = n === "zh" ? "EN" : "中文";
+      applyI18n(n);
+    }
+    function applyI18n(l) {
+      const d = document.documentElement.getAttribute("data-theme") === "dark";
+      document.querySelectorAll("[data-zh]").forEach(e => e.innerText = e.getAttribute(l === "zh" ? "data-zh" : "data-en"));
+      document.getElementById("themeBtn").innerText = l === "zh" ? (d ? "浅色" : "深色") : (d ? "Light" : "Dark");
+    }
+    function copyCmd() {
+      navigator.clipboard.writeText(document.getElementById("fixCmd").innerText);
+      const l = document.documentElement.getAttribute("data-lang");
+      document.getElementById("copyBtn").innerText = l === "zh" ? "已复制 ✓" : "Copied ✓";
+      setTimeout(() => applyI18n(l), 1500);
+    }
+  </script>
+</body>
+</html>
