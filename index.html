@@ -130,14 +130,14 @@
       .nav-links { display: none; }
     }
   </style>
-<link id="fav" rel="icon" href="icon-dark.png"><meta property="og:title" content="Tether — Native macOS Terminal, SFTP &amp; DB Workspace"><meta property="og:description" content="Minimal, blazing-fast macOS terminal, multi-pane broadcast, SFTP inline editor &amp; lightweight database client."><meta property="og:image" content="https://github.io"><style>html{scroll-behavior:smooth}.brew-box{max-width:100%;overflow-x:auto;border:1px solid rgba(128,128,128,.25)!important;background:rgba(128,128,128,.08)!important}</style></head>
+<link id="fav" rel="icon" href="icon-dark.png"><meta property="og:title" content="Tether — Native macOS Terminal, SFTP &amp; DB Workspace"><meta property="og:description" content="Minimal, blazing-fast macOS terminal, multi-pane broadcast, SFTP inline editor &amp; lightweight database client."><meta property="og:image" content="icon-dark.png"><style>html{scroll-behavior:smooth}.brew-box{max-width:100%;overflow-x:auto;border:1px solid rgba(128,128,128,.25)!important;background:rgba(128,128,128,.08)!important}</style></head>
 <body>
   <nav>
     <div class="wrap nav-inner">
       <div class="brand">
         <div class="app-icon">&gt;_</div>
         <span>Tether</span>
-        <span style="font-size:11px;color:var(--muted);font-family:monospace;">v0.1.0</span>
+        <span style="font-size:11px;color:var(--muted);font-family:monospace;">v0.1.1</span>
       </div>
       <div class="nav-links">
         <a href="#features" data-zh="核心特性" data-en="Features">核心特性</a>
@@ -147,21 +147,21 @@
       <div class="nav-right">
         <button class="btn" onclick="toggleLang()" id="langBtn">EN</button>
         <button class="btn" onclick="toggleTheme()" id="themeBtn" data-zh="浅色" data-en="Light">浅色</button>
-        <a class="btn solid" href="https://github.com" data-zh="下载 DMG" data-en="Download">下载 DMG</a>
+        <a class="btn solid" href="https://github.com/slove/tether/releases/latest" data-zh="下载 DMG" data-en="Download">下载 DMG</a>
       </div>
     </div>
   </nav>
   <div class="hero-bg">
     <section class="wrap hero">
-      <div class="pill-tag"><span class="dot"></span><span data-zh="SwiftUI + Rust 双引擎 · 支持 macOS 13 / 14 / 15" data-en="Native SwiftUI + Rust Engine · macOS 13 / 14 / 15">SwiftUI + Rust 双引擎 · 支持 macOS 13 / 14 / 15</span></div>
+      <div class="pill-tag"><span class="dot"></span><span data-zh="SwiftUI + Rust 双引擎 · 支持 macOS 13+" data-en="Native SwiftUI + Rust Engine · macOS 13+">SwiftUI + Rust 双引擎 · 支持 macOS 13+</span></div>
       <h1 data-zh="克制、极简、原生速度的 macOS 运维工作台" data-en="A Minimalist, Native-Speed macOS Ops Workspace">克制、极简、原生速度的 macOS 运维工作台</h1>
       <p class="hero-sub" data-zh="将本地终端、SSH 多窗格跨系统广播、SFTP 双栏传输与数据库管理融入同一套无阴影极细描边界面。" data-en="Unify local shell, cross-OS split broadcast, dual-pane SFTP, and database tools in one flat workspace.">将本地终端、SSH 多窗格跨系统广播、SFTP 双栏传输与数据库管理融入同一套无阴影极细描边界面。</p>
       <div class="hero-cta">
-        <a class="btn solid" href="https://github.com" data-zh="下载 Tether-0.1.0.dmg" data-en="Download Tether-0.1.0.dmg">下载 Tether-0.1.0.dmg</a>
+        <a class="btn solid" href="https://github.com/slove/tether/releases/latest" data-zh="下载 Tether (.dmg)" data-en="Download Tether (.dmg)">下载 Tether (.dmg)</a>
         <a class="btn" href="#pricing" data-zh="获取 Tether Pro 激活码" data-en="Get Tether Pro License">获取 Tether Pro 激活码</a>
       </div>
       <div class="cmd-bar">
-        <span id="fixCmd">xattr -cr /Applications/Tether.app</span>
+        <span id="fixCmd">brew tap slove/tap &amp;&amp; brew install --cask tether</span>
         <button class="btn" style="height:26px;font-size:11px;padding:0 10px;" onclick="copyCmd()" id="copyBtn" data-zh="复制命令" data-en="Copy">复制命令</button>
       </div>
       <div class="stage-tabs">
@@ -225,7 +225,7 @@
           <div data-zh="✓ 完整本地终端与 SSH 连接" data-en="✓ Full Local Shell & SSH">✓ 完整本地终端与 SSH 连接</div>
           <div data-zh="✓ 基础 SFTP 双向文件传输" data-en="✓ Basic SFTP file transfers">✓ 基础 SFTP 双向文件传输</div>
         </div>
-        <a class="btn" style="width:100%;justify-content:center;height:36px;" href="https://github.com" data-zh="免费下载体验" data-en="Download Free">免费下载体验</a>
+        <a class="btn" style="width:100%;justify-content:center;height:36px;" href="https://github.com/slove/tether/releases/latest" data-zh="免费下载体验" data-en="Download Free">免费下载体验</a>
       </div>
       <div style="background:var(--card);border:1px solid var(--border-strong);border-radius:14px;padding:22px;">
         <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -239,7 +239,7 @@
           <div data-zh="✓ 数据库工作区与 SFTP 在线编辑" data-en="✓ Database workspace & SFTP editor">✓ 数据库工作区与 SFTP 在线编辑</div>
           <div data-zh="✓ 含未来 iPad / iPhone 通用版授权" data-en="✓ Includes future iPad & iPhone access">✓ 含未来 iPad / iPhone 通用版授权</div>
         </div>
-        <a class="btn solid" style="width:100%;justify-content:center;height:36px;" href="https://github.com" data-zh="购买 Pro 激活码" data-en="Get Pro License">购买 Pro 激活码</a>
+        <a class="btn solid" style="width:100%;justify-content:center;height:36px;" href="https://github.com/slove/tether/releases/latest" data-zh="购买 Pro 激活码" data-en="Get Pro License">购买 Pro 激活码</a>
       </div>
     </div>
   </section>
@@ -254,7 +254,7 @@
   <script>
     const stages = {
       split: '<div class="split-grid"><div class="pane-box"><div class="pane-head"><span>1 · Prod-SG-01 (Linux)</span><span style="color:var(--green)">BROADCAST</span></div><div style="color:var(--sub)">ubuntu@prod:~$ ls -la</div><div style="color:var(--muted)">drwxr-xr-x 4 www-data 4096<br>-rwxr-xr-x 1 tether-worker</div></div><div class="pane-box"><div class="pane-head"><span>2 · Win-Build-02 (Windows)</span><span style="color:var(--accent)">ADAPTED: dir</span></div><div style="color:var(--sub)">PS C:\\Builds&gt; dir</div><div style="color:var(--muted)">-a---- 2026/12/07 tether.exe</div></div></div>',
-      sftp: '<div class="split-grid"><div class="pane-box"><div class="pane-head"><span>LOCAL · ~/Tether</span><span>2 items</span></div><div>Tether-0.1.0.dmg (24.6 MB)</div><div style="color:var(--sub)">config.toml (1.2 KB)</div></div><div class="pane-box"><div class="pane-head"><span>REMOTE · /etc/nginx</span><span style="color:var(--green)">CONNECTED</span></div><div>tether.conf [Inline Edit]</div><div style="color:var(--sub)">ssl-params.conf (840 B)</div></div></div>',
+      sftp: '<div class="split-grid"><div class="pane-box"><div class="pane-head"><span>LOCAL · ~/Tether</span><span>2 items</span></div><div>Tether (.dmg) (24.6 MB)</div><div style="color:var(--sub)">config.toml (1.2 KB)</div></div><div class="pane-box"><div class="pane-head"><span>REMOTE · /etc/nginx</span><span style="color:var(--green)">CONNECTED</span></div><div>tether.conf [Inline Edit]</div><div style="color:var(--sub)">ssl-params.conf (840 B)</div></div></div>',
       db: '<div class="pane-box" style="height:100%"><div class="pane-head"><span>PostgreSQL 16 · prod_db</span><span style="color:var(--green)">3 rows (3ms)</span></div><div style="color:var(--accent)">SELECT id, plan, region FROM workspaces LIMIT 3;</div><div style="color:var(--sub)">1 | pro_lifetime | ap-southeast-1<br>2 | pro_annual   | us-west-2<br>3 | free         | ap-northeast-1</div></div>'
     };
     function switchStage(k, b) {
