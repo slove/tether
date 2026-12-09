@@ -8,7 +8,7 @@
 
 <h1 align="center">Tether</h1>
 
-<p align="center">原生 macOS 终端、SSH、SFTP 与轻量数据库工作台（SwiftUI + Rust）。</p>
+<p align="center">原生 macOS 终端、SSH、SFTP 与轻量数据库工作台。</p>
 
 ![Tether 界面预览](screenshot.png)
 
