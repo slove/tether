@@ -1,39 +1,58 @@
 # Tether
 
-**原生、克制、高效率的 macOS 终端、SFTP 与数据库一体化工作台**  
-*A native, minimalist macOS workspace for Terminal, SSH, SFTP & Databases.*
+原生 macOS 终端、SSH、SFTP 与轻量数据库工作台（SwiftUI + Rust）。
 
----
+把日常连服务器、传文件、查库收进一个窗口，少切工具，少吃内��。
 
-### 核心特性 / Highlights
+## 安装
 
-- **原生 SwiftUI + Rust 双引擎**：告别 Electron 内存占用，原生流畅响应与 Rust 异步并发连接。
-- **多分屏与跨系统同步广播**：支持多窗格并行操作，广播输入自动适配 Linux 与 Windows 指令差异。
-- **SFTP 双栏传输与在线编辑**：左右双栏文件管理，支持双击远程配置文件直接编辑保存。
-- **轻量数据库工作区**：原生集成 PostgreSQL、MySQL、SQLite 与 Redis 快速浏览与查询。
-- **雾灰 / 暗黑极简视觉**：支持中英双语切换与多套无阴影极细描边主题配色。
+### Homebrew（推荐）
 
----
+```bash
+brew tap slove/tap
+brew install --cask tether
+```
 
-### 安装与首次打开说明 / Installation
+升级：
 
-1. 前往右侧 **[Releases](https://github.com)** 下载最新 `Tether-0.1.0.dmg`（支持 macOS 13 / 14 / 15）。
-2. 双击挂载镜像，将 **Tether** 拖入 **Applications（应用程序）** 文件夹。
-3. **首次打开放行**：由于独立分发版本未经过 Apple 公证，如系统提示“无法验证开发者”，在终端执行以下命令后即可正常打开：
-   ```bash
-   xattr -cr /Applications/Tether.app
-   ```
+```bash
+brew upgrade --cask tether
+```
 
----
+### 手动下载
 
-### 免费版与 Tether Pro 对比
+前往 [Releases](https://github.com "Tether Releases") 下载最新 `.dmg`（macOS 13+），拖入 **应用程序**。
 
-| 功能权益 | 免费版 (Free) | Tether Pro |
-| :--- | :---: | :---: |
-| 保存会话数量 | 最多 3 个 | **无限制** |
-| 本地终端与基础 SSH / SFTP | ✓ | **✓** |
-| 多标签克隆多开 | — | **✓** |
-| 多分屏与跨系统智能同步广播 | — | **✓** |
-| 数据库工作区 (PG / MySQL / SQLite / Redis) | — | **✓** |
-| SFTP 远程文件在线编辑 | — | **✓** |
-| 价格（含未来 iPad / iPhone 通用版权益） | **¥0** | **¥68/年 · ¥168 终身买断** |
+未经过 Apple 公证，首次打开如被拦截，放行一次即可：
+
+```bash
+xattr -cr /Applications/Tether.app
+```
+
+## 适合拿来干什么
+
+* **本地与 SSH**：多标签、多开；本地终端和 SFTP 本地���默认落在 `~`。
+* **分屏与广播**：支持多窗格、分割线拖拽调比例（双击回均分）；广播输入按窗格单独开关，适配 Linux / Windows 常用指令差异。
+* **数据库工作区**：支持 PostgreSQL、MySQL、SQLite��Redis；同一数据库在分屏里禁止重复打开，最近查询结果可复制 TSV 或导出 CSV。
+* **SFTP 双栏**：本地 / 远端对照浏览，双击远程文本配置可直接编辑保存。
+* **界面与语言**：明暗主题、无重阴影细描边、中英切换。
+
+## Free 与 Tether Pro
+
+| 能力 | Free | Tether Pro |
+| :--- | :--- | :--- |
+| 保存会话数 | 最多 3 个 | 无限制 |
+| 本地终端与基础 SSH / SFTP | 支持 | 支持 |
+| 多标签克隆多开 | — | 支持 |
+| 多���屏与按窗格广播 | — | 支持 |
+| 数据库工作区（PG / MySQL / SQLite / Redis） | — | 支持 |
+| SFTP 远程文件在线编辑 | — | 支持 |
+| 价格 | ¥0 | ¥68 / 年 · ¥168 买断 |
+
+## 反馈问题
+
+本仓库仅用于发布安装���与说明页。提 [Issues](https://github.com "Tether Issues") 时带上：
+
+* macOS 版本与芯片（Apple Silicon / Intel）
+* Tether 版本号
+* 最小复现步骤（SSH / 数据库问题附脱敏报错）
