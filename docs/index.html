@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tether · 极简跨平台终端</title>
+<meta name="description" content="Tether：极简的跨平台终端、SSH、SFTP 与数据库工作台。想连啥，直接输入，回车就连。">
+<style>
+:root{--bg:#f7f8fa;--panel:#fff;--ink:#1e2127;--ink2:#5b6068;--line:#e6e8ea;--gold:#b8860b}
+@media(prefers-color-scheme:dark){:root{--bg:#25282e;--panel:#2c3037;--ink:#e8eaed;--ink2:#a7adb6;--line:#3a3e46}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+header{border-bottom:1px solid var(--line)}.head{display:flex;align-items:center;gap:12px;height:64px}
+.logo{width:34px;height:34px;border-radius:8px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600}
+.logo i{color:#e5484d;font-style:normal}.brand{font-weight:600;font-size:18px}
+nav{margin-left:auto;display:flex;gap:20px;align-items:center}nav a{color:var(--ink2);text-decoration:none}
+button{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:4px 12px;cursor:pointer}
+.hero{padding:72px 0 40px;text-align:center}.hero h1{font-size:42px;margin:0 0 12px}.hero p{color:var(--ink2);font-size:17px;margin:0 auto 28px;max-width:640px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.cta a{padding:10px 22px;border-radius:8px;text-decoration:none;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.cta a.pro{border-color:var(--gold);color:var(--gold);font-weight:600}
+.shot{margin:36px auto;max-width:920px}.shot img{width:100%;border-radius:12px;border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:24px 0 56px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}.card h3{margin:0 0 8px;font-size:16px}.card p{margin:0;color:var(--ink2);font-size:14px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--ink2);font-size:14px}
+[lang=en]{display:none}body.en [lang=en]{display:block}body.en [lang=zh]{display:none}
+body.en span[lang=en]{display:inline}body.en span[lang=zh]{display:none}
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+<div class="logo">&gt;_<i>•</i></div><div class="brand">Tether</div>
+<nav>
+<a href="https://github.com/slove/tether">GitHub</a>
+<button onclick="document.body.classList.toggle('en')">EN / 中文</button>
+</nav></div></header>
+<main class="wrap">
+<section class="hero">
+<h1 lang="zh">想连啥，直接输入</h1><h1 lang="en">Type it. Connect.</h1>
+<p lang="zh">极简的跨平台终端、SSH、SFTP 与数据库工作台。macOS、Windows、Linux 同一套界面与操作，共享 Rust 内核。</p>
+<p lang="en">A minimal cross-platform terminal, SSH, SFTP and database workspace. One interface across macOS, Windows and Linux, sharing a Rust core.</p>
+<div class="cta">
+<a href="https://github.com/slove/tether/releases"><span lang="zh">免费下载</span><span lang="en">Download free</span></a>
+<a class="pro" href="https://www.creem.io/product/prod_6RtnNZGFulv5ljunpa8bYT"><span lang="zh">购买 Tether Pro 终身版</span><span lang="en">Buy Tether Pro Lifetime</span></a>
+<a href="https://www.creem.io/product/prod_52tU9B1RcSe3A9kn06W0ms"><span lang="zh">年度版</span><span lang="en">Annual plan</span></a>
+</div>
+<div class="shot"><img src="screenshots/linux-light.png" alt="Tether"></div>
+</section>
+<section class="grid">
+<div class="card"><h3 lang="zh">直接输入连接</h3><h3 lang="en">Direct-input connections</h3><p lang="zh">ssh 用户@主机、数据库连接串、本地路径，输完回车打开，不必先建连接。</p><p lang="en">ssh user@host, database URLs, local paths — press Enter and you're in.</p></div>
+<div class="card"><h3 lang="zh">SSH / SFTP / 数据库</h3><h3 lang="en">SSH / SFTP / Databases</h3><p lang="zh">指纹校验、多路复用一条连接、本地端口转发（ssh -L）；PostgreSQL、MySQL、SQLite，TLS 不降级。</p><p lang="en">Host-key verification, multiplexing and local port forwarding (ssh -L); PostgreSQL, MySQL, SQLite with no silent TLS downgrade.</p></div>
+<div class="card"><h3 lang="zh">分屏与广播</h3><h3 lang="en">Split panes &amp; broadcast</h3><p lang="zh">多窗格、广播同步输入、连接选择器、右键置顶与编辑。</p><p lang="en">Multiple panes, broadcast input, connection picker, pin and edit from the context menu.</p></div>
+<div class="card"><h3 lang="zh">明暗与 4K</h3><h3 lang="en">Themes &amp; 4K</h3><p lang="zh">明暗主题、冷暖配色、中英双语、高 DPI 抗锯齿、程序员等宽字体。</p><p lang="en">Light/dark themes, cool and warm palettes, bilingual UI, HiDPI anti-aliasing, programmer fonts.</p></div>
+</section>
+</main>
+<section class="grid" style="padding-top:0">
+<div class="card"><h3 lang="zh">说明</h3><h3 lang="en">Notes</h3><p lang="zh">Mosh 未实现（开关标注暂不支持，开启时明示拒绝，不静默降级为 SSH）；macOS 版源码同步中；Creem 真授权码端到端激活未测。</p><p lang="en">Mosh is not implemented (the switch is labeled unsupported and refuses up front, no silent SSH fallback); macOS source is being synced; end-to-end activation with a real Creem key is untested.</p></div>
+</section>
+<footer><div class="wrap">© 2026 Tether · <a href="https://github.com/slove/tether">github.com/slove/tether</a></div></footer>
+</body>
+</html>

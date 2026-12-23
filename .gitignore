@@ -1,0 +1,9 @@
+releases/
+*.zip
+*.dmg
+*.tar.gz
+*.exe
+core/
+linux/
+windows/
+macos/
