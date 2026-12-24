@@ -36,7 +36,11 @@ After purchase, Creem emails your license key; enter it under "Compare / Upgrade
 
 ## Download
 
-Get the installer for your platform from [GitHub Releases](https://github.com/slove/tether/releases): macOS / Windows / Linux.
+Latest version **v0.2.0** — get the installer for your platform from [GitHub Releases](https://github.com/slove/tether/releases/tag/v0.2.0):
+
+- macOS: [Tether-macOS.dmg](https://github.com/slove/tether/releases/download/v0.2.0/Tether-macOS.dmg) (not notarized; right-click and choose "Open" the first time)
+- Windows: [Tether-Windows.zip](https://github.com/slove/tether/releases/download/v0.2.0/Tether-Windows.zip) (unsigned; on the SmartScreen prompt choose "More info → Run anyway")
+- Linux: [Tether-Linux.tar.gz](https://github.com/slove/tether/releases/download/v0.2.0/Tether-Linux.tar.gz) (requires GTK ≥ 4.14)
 
 ## Licensing
 

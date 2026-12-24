@@ -36,7 +36,11 @@
 
 ## 下载
 
-到 [GitHub Releases](https://github.com/slove/tether/releases) 下载对应平台安装包：macOS / Windows / Linux。
+最新版 **v0.2.0**，到 [GitHub Releases](https://github.com/slove/tether/releases/tag/v0.2.0) 下载对应平台安装包：
+
+- macOS：[Tether-macOS.dmg](https://github.com/slove/tether/releases/download/v0.2.0/Tether-macOS.dmg)（未公证，首次打开请右键点「打开」）
+- Windows：[Tether-Windows.zip](https://github.com/slove/tether/releases/download/v0.2.0/Tether-Windows.zip)（未签名，SmartScreen 提示时点「更多信息 → 仍要运行」）
+- Linux：[Tether-Linux.tar.gz](https://github.com/slove/tether/releases/download/v0.2.0/Tether-Linux.tar.gz)（需要 GTK ≥ 4.14）
 
 ## 授权说明
 
