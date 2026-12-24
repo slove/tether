@@ -30,9 +30,9 @@
 
 ## Free vs Tether Pro
 
-The free version saves up to 3 sessions with local terminal, SSH and basic SFTP. Tether Pro unlocks unlimited sessions and tab cloning, split panes with broadcast, the database workspace, and in-place remote file editing over SFTP.
+The free version saves up to 3 sessions with local terminal, SSH and basic SFTP. Tether Pro unlocks unlimited sessions and tab cloning, split panes with broadcast, the database workspace, in-place remote file editing over SFTP, Mosh mode and port forwarding.
 
-After purchase, Creem emails your license key; enter it under "Compare / Upgrade" in the app to activate. Annual and lifetime plans are available — see the Creem product pages for pricing. License validation uses Creem's official API; no extra server required. (End-to-end activation with a real license key has not been tested yet.)
+After purchase, Creem emails your license key; enter it under "Compare / Upgrade" in the app to activate. Annual and lifetime plans are available — see the Creem product pages for pricing. License validation uses Creem's official API; no extra server required.
 
 ## Download
 
