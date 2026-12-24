@@ -24,8 +24,8 @@ header{border-bottom:1px solid var(--line)}
 .head-in{display:flex;align-items:center;gap:14px;height:70px}
 .brand{display:flex;align-items:center;gap:11px;white-space:nowrap;flex:none}
 .logo{width:36px;height:36px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);
-display:grid;place-items:center;font-family:var(--mono);font-weight:600;font-size:15px}
-.logo i{color:var(--red);font-style:normal}
+display:grid;place-items:center}
+.logo svg{display:block}
 .bname{font-weight:700;font-size:21px;letter-spacing:.01em;line-height:1.1}
 .bsub{font-size:10px;letter-spacing:.3em;color:var(--ink3)}
 nav{margin-left:auto;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
@@ -109,7 +109,7 @@ footer a:hover{color:var(--gold)}
 </head>
 <body>
 <header><div class="wrap head-in">
-<a class="brand" href="#"><span class="logo">&gt;_<i>•</i></span>
+<a class="brand" href="#"><span class="logo"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><polyline points="9,11 16,18 9,25" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="18.5" y1="25" x2="25" y2="25" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="28.3" cy="25" r="2.5" fill="var(--red)"/></svg></span>
 <span><span class="bname">Tether</span><br><span class="bsub">CROSS-PLATFORM TERMINAL</span></span></a>
 <nav>
 <a class="hide-m" href="#features"><span lang="zh">功能</span><span lang="en">Features</span></a>
