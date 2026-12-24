@@ -53,7 +53,7 @@ body.en span[lang=en]{display:inline}body.en span[lang=zh]{display:none}
 </section>
 </main>
 <section class="grid" style="padding-top:0">
-<div class="card"><h3 lang="zh">说明</h3><h3 lang="en">Notes</h3><p lang="zh">Mosh 暂不支持（开关已标注，开启时明示拒绝，不静默降级为 SSH）。macOS 版未公证，首次打开请右键点选「打开」；Windows 版未签名，SmartScreen 提示时选「仍要运行」。</p><p lang="en">Mosh is not supported yet (the switch is labeled as such and refuses up front, no silent SSH fallback). The macOS build is not notarized — right-click and choose Open on first launch. The Windows build is unsigned — choose "Run anyway" if SmartScreen appears.</p></div>
+<div class="card"><h3 lang="zh">说明</h3><h3 lang="en">Notes</h3><p lang="zh">支持 Mosh：远端需安装 mosh-server 且 UDP 60000-61000 可达，开启 Mosh 模式即走 UDP 状态同步，失败明示报错、不静默降级为 SSH。macOS 版未公证，首次打开请右键点选「打开」；Windows 版未签名，SmartScreen 提示时选「仍要运行」。</p><p lang="en">Mosh is supported: the remote needs mosh-server installed and UDP 60000-61000 reachable; Mosh mode uses UDP state sync and reports failures up front — no silent SSH fallback. The macOS build is not notarized — right-click and choose Open on first launch. The Windows build is unsigned — choose "Run anyway" if SmartScreen appears.</p></div>
 </section>
 <footer><div class="wrap">© 2026 Tether · <a href="https://github.com/slove/tether">github.com/slove/tether</a></div></footer>
 </body>

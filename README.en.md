@@ -18,7 +18,7 @@
 ## Features
 
 - Direct-input connections: `ssh user@host`, SFTP, database URLs, SQLite paths and local paths — no need to create a connection first
-- Local terminal, SSH (host-key TOFU verification, terminal/files/probe multiplexed over one connection, keepalive), SFTP browsing and transfers
+- Local terminal, SSH (host-key TOFU verification, terminal/files/probe multiplexed over one connection, keepalive), Mosh (UDP state sync with roaming/reconnect; remote needs `mosh-server` + UDP 60000-61000 reachable), SFTP browsing and transfers
 - Local port forwarding (`ssh -L`): enter rules when creating/editing an SSH connection (`[bind:]local_port:remote_host:remote_port`, `;`-separated for multiple); forwards really start on connect, share the terminal's SSH connection, stop when the tab/pane closes, and report success/failure in the terminal
 - Four auth methods: private key / password / ssh-agent / keyboard-interactive 2FA (key or agent falls back to 2FA for public-key + OTP, prompted in both SSH terminal and SFTP); jump hosts in the new-connection form (ProxyJump syntax, comma-separated hops); direct input accepts `~/.ssh/config` aliases (HostName/User/Port/IdentityFile/ProxyJump resolved)
 - Windows: SFTP upload/download and in-place remote file editing, tabular database results, passwords in Credential Manager, terminal selection/copy, edit-with-prefill from the context menu, any connection in a split pane
