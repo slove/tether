@@ -31,7 +31,7 @@ body.en span[lang=en]{display:inline}body.en span[lang=zh]{display:none}
 <div class="logo">&gt;_<i>•</i></div><div class="brand">Tether</div>
 <nav>
 <a href="https://github.com/slove/tether">GitHub</a>
-<button onclick="document.body.classList.toggle('en')">EN / 中文</button>
+<button onclick="var en=document.body.classList.toggle('en');document.getElementById('shot').src=en?'screenshots/linux-light-en.png':'screenshots/linux-light.png'">EN / 中文</button>
 </nav></div></header>
 <main class="wrap">
 <section class="hero">
@@ -43,7 +43,7 @@ body.en span[lang=en]{display:inline}body.en span[lang=zh]{display:none}
 <a class="pro" href="https://www.creem.io/product/prod_6RtnNZGFulv5ljunpa8bYT"><span lang="zh">购买 Tether Pro 终身版</span><span lang="en">Buy Tether Pro Lifetime</span></a>
 <a href="https://www.creem.io/product/prod_52tU9B1RcSe3A9kn06W0ms"><span lang="zh">年度版</span><span lang="en">Annual plan</span></a>
 </div>
-<div class="shot"><img src="screenshots/linux-light.png" alt="Tether"></div>
+<div class="shot"><img id="shot" src="screenshots/linux-light.png" alt="Tether"></div>
 </section>
 <section class="grid">
 <div class="card"><h3 lang="zh">直接输入连接</h3><h3 lang="en">Direct-input connections</h3><p lang="zh">ssh 用户@主机、数据库连接串、本地路径，输完回车打开，不必先建连接。</p><p lang="en">ssh user@host, database URLs, local paths — press Enter and you're in.</p></div>
@@ -53,7 +53,7 @@ body.en span[lang=en]{display:inline}body.en span[lang=zh]{display:none}
 </section>
 </main>
 <section class="grid" style="padding-top:0">
-<div class="card"><h3 lang="zh">说明</h3><h3 lang="en">Notes</h3><p lang="zh">Mosh 未实现（开关标注暂不支持，开启时明示拒绝，不静默降级为 SSH）；macOS 版源码同步中；Creem 真授权码端到端激活未测。</p><p lang="en">Mosh is not implemented (the switch is labeled unsupported and refuses up front, no silent SSH fallback); macOS source is being synced; end-to-end activation with a real Creem key is untested.</p></div>
+<div class="card"><h3 lang="zh">说明</h3><h3 lang="en">Notes</h3><p lang="zh">Mosh 暂不支持（开关已标注，开启时明示拒绝，不静默降级为 SSH）。macOS 版未公证，首次打开请右键点选「打开」；Windows 版未签名，SmartScreen 提示时选「仍要运行」。</p><p lang="en">Mosh is not supported yet (the switch is labeled as such and refuses up front, no silent SSH fallback). The macOS build is not notarized — right-click and choose Open on first launch. The Windows build is unsigned — choose "Run anyway" if SmartScreen appears.</p></div>
 </section>
 <footer><div class="wrap">© 2026 Tether · <a href="https://github.com/slove/tether">github.com/slove/tether</a></div></footer>
 </body>

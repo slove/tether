@@ -9,11 +9,17 @@
 - Buy Tether Pro (Annual): https://www.creem.io/product/prod_52tU9B1RcSe3A9kn06W0ms
 - Buy Tether Pro (Lifetime): https://www.creem.io/product/prod_6RtnNZGFulv5ljunpa8bYT
 
+## Preview
+
+| Light | Dark |
+|---|---|
+| ![Linux light](docs/screenshots/linux-light-en.png) | ![Linux dark](docs/screenshots/linux-dark-en.png) |
+
 ## Features
 
 - Direct-input connections: `ssh user@host`, SFTP, database URLs, SQLite paths and local paths — no need to create a connection first
 - Local terminal, SSH (host-key TOFU verification, terminal/files/probe multiplexed over one connection, keepalive), SFTP browsing and transfers
-- Local port forwarding (`ssh -L`): enter rules when creating/editing an SSH connection (`[bind:]local_port:remote_host:remote_port`, `;`-separated for multiple); forwards really start on connect, share the terminal's SSH connection, stop when the tab/pane closes, and report success/failure in the terminal (Linux / Windows)
+- Local port forwarding (`ssh -L`): enter rules when creating/editing an SSH connection (`[bind:]local_port:remote_host:remote_port`, `;`-separated for multiple); forwards really start on connect, share the terminal's SSH connection, stop when the tab/pane closes, and report success/failure in the terminal
 - Four auth methods: private key / password / ssh-agent / keyboard-interactive 2FA (key or agent falls back to 2FA for public-key + OTP, prompted in both SSH terminal and SFTP); jump hosts in the new-connection form (ProxyJump syntax, comma-separated hops); direct input accepts `~/.ssh/config` aliases (HostName/User/Port/IdentityFile/ProxyJump resolved)
 - Windows: SFTP upload/download and in-place remote file editing, tabular database results, passwords in Credential Manager, terminal selection/copy, edit-with-prefill from the context menu, any connection in a split pane
 - Database workspace: PostgreSQL / MySQL / SQLite, no silent TLS downgrade, streamed results with row limits
