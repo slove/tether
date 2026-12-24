@@ -23,9 +23,11 @@ body [lang=en]{display:none}body.en [lang=en]{display:block}body.en span[lang=en
 header{border-bottom:1px solid var(--line)}
 .head-in{display:flex;align-items:center;gap:14px;height:70px}
 .brand{display:flex;align-items:center;gap:11px;white-space:nowrap;flex:none}
-.logo{width:36px;height:36px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);
-display:grid;place-items:center}
-.logo svg{display:block}
+.logo{width:38px;height:38px;display:block}
+.logo img{width:38px;height:38px;display:block}
+.logo .icon-dark{display:none}
+html[data-theme=dark] .logo .icon-dark{display:block}
+html[data-theme=dark] .logo .icon-light{display:none}
 .bname{font-weight:700;font-size:21px;letter-spacing:.01em;line-height:1.1}
 .bsub{font-size:10px;letter-spacing:.3em;color:var(--ink3)}
 nav{margin-left:auto;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
@@ -109,7 +111,7 @@ footer a:hover{color:var(--gold)}
 </head>
 <body>
 <header><div class="wrap head-in">
-<a class="brand" href="#"><span class="logo"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><polyline points="8.5,9.5 16,18 8.5,26.5" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><line x1="19" y1="26" x2="27" y2="26" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="25.8" cy="20.6" r="2.2" fill="var(--red)"/></svg></span>
+<a class="brand" href="#"><span class="logo"><img class="icon-light" src="icon-light.png" alt="Tether"><img class="icon-dark" src="icon-dark.png" alt="Tether"></span>
 <span><span class="bname">Tether</span><br><span class="bsub">CROSS-PLATFORM TERMINAL</span></span></a>
 <nav>
 <a class="hide-m" href="#features"><span lang="zh">功能</span><span lang="en">Features</span></a>
