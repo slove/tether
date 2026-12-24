@@ -20,6 +20,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 body [lang=en]{display:none}body.en [lang=en]{display:block}body.en span[lang=en]{display:inline}body.en li[lang=en]{display:list-item}body.en [lang=zh]{display:none}
+.stats{display:grid}
 header{border-bottom:1px solid var(--line)}
 .head-in{display:flex;align-items:center;gap:14px;height:70px}
 .brand{display:flex;align-items:center;gap:11px;white-space:nowrap;flex:none}
@@ -107,6 +108,28 @@ footer a:hover{color:var(--gold)}
 .plan.pro{border-left:none;border-top:1px solid var(--line)}.hero{padding-top:48px}}
 @media (max-width:560px){.feats{grid-template-columns:1fr}.wrap{padding:0 20px}
 .plan,.dl{padding:26px 24px}.notes{padding:22px}}
+
+/* v0.2.0 redesign: terminal-first */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px)}
+.hero{padding:64px 0 0;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.35fr);gap:52px;align-items:center}
+.hero h1{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;font-size:clamp(36px,4vw,54px)}
+.hero .kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:.18em;color:var(--gold);margin-bottom:18px}
+.hero .shot{margin-top:0;border-radius:14px;padding:8px;box-shadow:0 24px 60px rgba(20,22,26,.16)}
+.hero .shot img{border-radius:8px}
+.shot-cap{grid-column:1/-1;margin-top:2px}
+.stats{grid-column:1/-1;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--panel);border-radius:14px;margin-top:44px;overflow:hidden}
+.stat{padding:22px 26px}.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font-size:21px;font-weight:750;letter-spacing:-.01em}
+.stat span{color:var(--ink3);font-size:13px}
+.sec{padding-top:76px}
+.feat{border:1px solid var(--line);border-top:1px solid var(--line);background:var(--panel);border-radius:14px;padding:26px}
+.feat:hover{border-color:var(--line2)}
+.feats{gap:18px}
+pre{border-radius:14px}
+figure .frame{border-radius:14px}figure img{border-radius:8px}
+.dls,.plans,.notes{border-radius:14px;overflow:hidden}
+.btn,.pill-btn{border-radius:999px}
+@media(max-width:960px){.hero{grid-template-columns:1fr;gap:36px}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:none}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -125,7 +148,8 @@ footer a:hover{color:var(--gold)}
 
 <main class="wrap">
 <section class="hero">
-<h1 lang="zh">想连啥，<em>直接输入</em>。</h1>
+<div><div class="kicker">TETHER v0.2.0 · MACOS / WINDOWS / LINUX</div>
+<h1 lang="zh">想连啥，<br><em>直接输入</em>。</h1>
 <h1 lang="en">Type it. <em>Connect.</em></h1>
 <p lang="zh">极简的跨平台终端、SSH、SFTP 与数据库工作台。macOS、Windows、Linux 同一套界面与操作，共享 Rust 内核。不必先分类建连接，输完回车就连。</p>
 <p lang="en">A minimal cross-platform terminal, SSH, SFTP and database workspace. One interface across macOS, Windows and Linux, sharing a Rust core. No connection forms to fill in first — type it, press Enter, you're in.</p>
@@ -133,12 +157,25 @@ footer a:hover{color:var(--gold)}
 <a class="btn" href="#download"><span lang="zh">免费下载</span><span lang="en">Download free</span></a>
 <a class="btn pro" href="#pricing"><span lang="zh">升级 Tether Pro</span><span lang="en">Get Tether Pro</span></a>
 <span class="note">macOS · Windows · Linux</span>
-</div>
+</div></div>
 <div class="shot"><img id="shot" src="screenshots/linux-light.png" alt="Tether"></div>
 <div class="shot-cap">
 <span lang="zh">侧边栏按本地 / 远程 / 传输 / 数据分组，状态栏实时显示延迟与资源占用。</span>
 <span lang="en">Sessions grouped by local / remote / transfer / data, with latency and resource usage in the status bar.</span>
-<span class="sp"></span><span>v0.1.9</span>
+<span class="sp"></span><span>v0.2.0</span>
+</div>
+</div>
+<div class="stats" lang="zh">
+<div class="stat"><b>三端原生</b><span>macOS / Windows / Linux 同一套界面</span></div>
+<div class="stat"><b>一条连接</b><span>终端 · SFTP · 监控多路复用</span></div>
+<div class="stat"><b>直接输入</b><span>SSH / 数据库 / 别名回车就连</span></div>
+<div class="stat"><b>Mosh + 转发</b><span>弱网不断线 · ssh -L</span></div>
+</div>
+<div class="stats" lang="en">
+<div class="stat"><b>Three native apps</b><span>One interface on macOS / Windows / Linux</span></div>
+<div class="stat"><b>One connection</b><span>Terminal · SFTP · metrics multiplexed</span></div>
+<div class="stat"><b>Direct input</b><span>SSH / database / alias, press Enter</span></div>
+<div class="stat"><b>Mosh + forwarding</b><span>Survives rough networks · ssh -L</span></div>
 </div>
 </section>
 
@@ -205,15 +242,15 @@ postgres://user@db.example.com:5432/app
 <div class="dl"><div class="os">macOS</div><div class="file">Tether-macOS.dmg</div>
 <p lang="zh">Universal 双架构，macOS 13 及以上。未公证，首次打开请右键点选「打开」。</p>
 <p lang="en">Universal build, macOS 13+. Not notarized — right-click and choose Open on first launch.</p>
-<a class="btn ghost" href="https://github.com/slove/tether/releases/latest/download/Tether-macOS.dmg"><span lang="zh">下载 DMG</span><span lang="en">Download DMG</span></a></div>
+<a class="btn ghost" href="https://github.com/slove/tether/releases/download/v0.2.0/Tether-macOS.dmg"><span lang="zh">下载 DMG</span><span lang="en">Download DMG</span></a></div>
 <div class="dl"><div class="os">Windows</div><div class="file">Tether-Windows.zip</div>
 <p lang="zh">解压双击运行，无需安装运行时。未签名，SmartScreen 提示时选「仍要运行」。</p>
 <p lang="en">Unzip and run, no runtime to install. Unsigned — choose "Run anyway" if SmartScreen appears.</p>
-<a class="btn ghost" href="https://github.com/slove/tether/releases/latest/download/Tether-Windows.zip"><span lang="zh">下载 ZIP</span><span lang="en">Download ZIP</span></a></div>
+<a class="btn ghost" href="https://github.com/slove/tether/releases/download/v0.2.0/Tether-Windows.zip"><span lang="zh">下载 ZIP</span><span lang="en">Download ZIP</span></a></div>
 <div class="dl"><div class="os">Linux</div><div class="file">Tether-Linux.tar.gz</div>
 <p lang="zh">原生 GTK4 界面，需要 GTK 4.14 及以上。解压后运行 tether 即可。</p>
 <p lang="en">Native GTK4 interface, requires GTK 4.14+. Extract and run tether.</p>
-<a class="btn ghost" href="https://github.com/slove/tether/releases/latest/download/Tether-Linux.tar.gz"><span lang="zh">下载 tar.gz</span><span lang="en">Download tar.gz</span></a></div>
+<a class="btn ghost" href="https://github.com/slove/tether/releases/download/v0.2.0/Tether-Linux.tar.gz"><span lang="zh">下载 tar.gz</span><span lang="en">Download tar.gz</span></a></div>
 </div>
 </section>
 
