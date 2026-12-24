@@ -4,57 +4,289 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tether · 极简跨平台终端</title>
-<meta name="description" content="Tether：极简的跨平台终端、SSH、SFTP 与数据库工作台。想连啥，直接输入，回车就连。">
+<meta name="description" content="Tether：极简的跨平台终端、SSH、SFTP 与数据库工作台。想连啥，直接输入，回车就连。macOS / Windows / Linux。">
 <style>
-:root{--bg:#f7f8fa;--panel:#fff;--ink:#1e2127;--ink2:#5b6068;--line:#e6e8ea;--gold:#b8860b}
-@media(prefers-color-scheme:dark){:root{--bg:#25282e;--panel:#2c3037;--ink:#e8eaed;--ink2:#a7adb6;--line:#3a3e46}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
-.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
-header{border-bottom:1px solid var(--line)}.head{display:flex;align-items:center;gap:12px;height:64px}
-.logo{width:34px;height:34px;border-radius:8px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600}
-.logo i{color:#e5484d;font-style:normal}.brand{font-weight:600;font-size:18px}
-nav{margin-left:auto;display:flex;gap:20px;align-items:center}nav a{color:var(--ink2);text-decoration:none}
-button{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:4px 12px;cursor:pointer}
-.hero{padding:72px 0 40px;text-align:center}.hero h1{font-size:42px;margin:0 0 12px}.hero p{color:var(--ink2);font-size:17px;margin:0 auto 28px;max-width:640px}
-.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.cta a{padding:10px 22px;border-radius:8px;text-decoration:none;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
-.cta a.pro{border-color:var(--gold);color:var(--gold);font-weight:600}
-.shot{margin:36px auto;max-width:920px}.shot img{width:100%;border-radius:12px;border:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:24px 0 56px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}.card h3{margin:0 0 8px;font-size:16px}.card p{margin:0;color:var(--ink2);font-size:14px}
-footer{border-top:1px solid var(--line);padding:24px 0;color:var(--ink2);font-size:14px}
-[lang=en]{display:none}body.en [lang=en]{display:block}body.en [lang=zh]{display:none}
-body.en span[lang=en]{display:inline}body.en span[lang=zh]{display:none}
+:root{--bg:#f7f8fa;--panel:#fff;--panel2:#eef1f5;--ink:#1e2127;--ink2:#5b6068;--ink3:#8a9099;
+--line:#e2e5e9;--line2:#c9ced6;--gold:#a87b0a;--gold-soft:#faf3df;--btn:#1e2127;--btn-ink:#f7f8fa;
+--code-bg:#1e2127;--code-ink:#e8eaed;--code-dim:#9aa1ab;--red:#e5484d;
+--serif:"Noto Serif SC","Songti SC","STSong",serif;
+--sans:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Cascadia Mono",monospace}
+html[data-theme=dark]{--bg:#1e2127;--panel:#25282e;--panel2:#2c3037;--ink:#e8eaed;--ink2:#a7adb6;--ink3:#7d848e;
+--line:#34373d;--line2:#454a52;--gold:#d9a92c;--gold-soft:#2e2a1c;--btn:#e8eaed;--btn-ink:#1e2127;
+--code-bg:#14161a;--code-ink:#e8eaed;--code-dim:#7d848e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+body [lang=en]{display:none}body.en [lang=en]{display:block}body.en span[lang=en]{display:inline}body.en li[lang=en]{display:list-item}body.en [lang=zh]{display:none}
+header{border-bottom:1px solid var(--line)}
+.head-in{display:flex;align-items:center;gap:14px;height:70px}
+.brand{display:flex;align-items:center;gap:11px;white-space:nowrap;flex:none}
+.logo{width:36px;height:36px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);
+display:grid;place-items:center;font-family:var(--mono);font-weight:600;font-size:15px}
+.logo i{color:var(--red);font-style:normal}
+.bname{font-weight:700;font-size:21px;letter-spacing:.01em;line-height:1.1}
+.bsub{font-size:10px;letter-spacing:.3em;color:var(--ink3)}
+nav{margin-left:auto;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+nav a{font-size:14px;color:var(--ink2);padding:7px 12px;border-radius:4px}
+nav a:hover{color:var(--ink);background:var(--panel2)}
+.pill-btn{border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13px;color:var(--ink2);
+background:none;cursor:pointer;font:inherit;white-space:nowrap;line-height:1.4}
+.pill-btn:hover{color:var(--ink);border-color:var(--line2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--btn);color:var(--btn-ink);
+padding:11px 24px;border-radius:4px;font-size:14.5px;font-weight:500;border:1px solid var(--btn);white-space:nowrap}
+.btn:hover{opacity:.86}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.ghost:hover{border-color:var(--ink);opacity:1}
+.btn.pro{background:transparent;color:var(--gold);border-color:var(--gold);font-weight:600}
+.btn.pro:hover{background:var(--gold-soft);opacity:1}
+.hero{padding:76px 0 8px}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(38px,5.4vw,62px);line-height:1.22;margin:0 0 20px;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:var(--ink2);font-size:16.5px;max-width:660px;margin:0 0 32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.cta .note{font-size:13px;color:var(--ink3)}
+.shot{border:1px solid var(--line);background:var(--panel);margin-top:48px;padding:10px}
+.shot img{width:100%;border:1px solid var(--line)}
+.shot-cap{display:flex;gap:16px;flex-wrap:wrap;color:var(--ink3);font-size:13px;margin-top:12px}
+.shot-cap .sp{flex:1}
+.sec{padding:64px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:30px}
+.sec-head h2{font-family:var(--serif);font-size:27px;font-weight:700;margin:0;white-space:nowrap}
+.sec-head .rule{flex:1;border-top:1px solid var(--line);transform:translateY(-6px)}
+.sec-head .more{font-size:13.5px;color:var(--ink3);white-space:nowrap}
+.sec-head .more:hover{color:var(--gold)}
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center}
+.split h3{font-family:var(--serif);font-size:22px;margin:0 0 12px}
+.split p{color:var(--ink2);font-size:14.5px;margin:0 0 14px}
+.split p:last-child{margin-bottom:0}
+pre{background:var(--code-bg);color:var(--code-ink);padding:24px 26px;overflow-x:auto;
+font-family:var(--mono);font-size:13.5px;line-height:1.85;border-radius:4px;margin:0}
+pre .dim{color:var(--code-dim)}pre .gold{color:var(--gold)}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 40px}
+.feat{border-top:2px solid var(--ink);padding-top:20px;display:flex;flex-direction:column}
+.feat h3{font-family:var(--serif);font-size:19px;margin:0 0 10px}
+.feat p{color:var(--ink2);font-size:14px;margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+figure{margin:0}figure .frame{border:1px solid var(--line);background:var(--panel);padding:8px}
+figure img{width:100%;border:1px solid var(--line)}
+figcaption{font-size:13px;color:var(--ink3);margin-top:10px}
+.dls{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);background:var(--panel)}
+.dl{padding:30px 32px;display:flex;flex-direction:column}
+.dl+.dl{border-left:1px solid var(--line)}
+.dl .os{font-family:var(--serif);font-size:20px;font-weight:700}
+.dl .file{font-family:var(--mono);font-size:12.5px;color:var(--ink3);margin:6px 0 14px}
+.dl p{color:var(--ink2);font-size:13.5px;margin:0 0 22px}
+.dl .btn{margin-top:auto;align-self:flex-start}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}
+.plan{padding:34px 36px;background:var(--panel);display:flex;flex-direction:column}
+.plan.pro{background:var(--gold-soft);border-left:1px solid var(--line)}
+.pl-name{font-family:var(--serif);font-size:20px;font-weight:700}
+.badge{display:inline-block;font-size:12px;color:var(--gold);border:1px solid var(--gold);
+border-radius:3px;padding:1px 8px;margin-left:8px;vertical-align:2px;font-family:var(--sans);font-weight:500}
+.price{font-family:var(--serif);font-size:44px;font-weight:900;line-height:1.2;margin:16px 0 4px}
+.price small{font-size:14px;font-weight:500;color:var(--ink2);font-family:var(--sans)}
+.plan ul{list-style:none;margin:18px 0 28px;padding:0;color:var(--ink2);font-size:14px}
+.plan li{padding:5px 0 5px 24px;position:relative}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+.plan .row{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+.notes{border:1px solid var(--line);background:var(--panel);padding:26px 32px}
+.notes p{color:var(--ink2);font-size:14px;margin:0 0 10px}
+.notes p:last-child{margin-bottom:0}
+.notes b{color:var(--ink);font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:76px;padding:36px 0 44px;color:var(--ink2);font-size:13.5px}
+.foot-in{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.foot-in .sp{flex:1}
+footer a:hover{color:var(--gold)}
+@media (max-width:860px){.bsub{display:none}nav a.hide-m{display:none}nav a{padding:7px 8px}
+.feats{grid-template-columns:1fr 1fr}.split,.grid2,.plans{grid-template-columns:1fr}
+.dls{grid-template-columns:1fr}.dl+.dl{border-left:none;border-top:1px solid var(--line)}
+.plan.pro{border-left:none;border-top:1px solid var(--line)}.hero{padding-top:48px}}
+@media (max-width:560px){.feats{grid-template-columns:1fr}.wrap{padding:0 20px}
+.plan,.dl{padding:26px 24px}.notes{padding:22px}}
 </style>
 </head>
 <body>
-<header><div class="wrap head">
-<div class="logo">&gt;_<i>•</i></div><div class="brand">Tether</div>
+<header><div class="wrap head-in">
+<a class="brand" href="#"><span class="logo">&gt;_<i>•</i></span>
+<span><span class="bname">Tether</span><br><span class="bsub">CROSS-PLATFORM TERMINAL</span></span></a>
 <nav>
+<a class="hide-m" href="#features"><span lang="zh">功能</span><span lang="en">Features</span></a>
+<a class="hide-m" href="#download"><span lang="zh">下载</span><span lang="en">Download</span></a>
+<a class="hide-m" href="#pricing"><span lang="zh">价格</span><span lang="en">Pricing</span></a>
 <a href="https://github.com/slove/tether">GitHub</a>
-<button onclick="var en=document.body.classList.toggle('en');document.getElementById('shot').src=en?'screenshots/linux-light-en.png':'screenshots/linux-light.png'">EN / 中文</button>
-</nav></div></header>
+<button class="pill-btn" id="theme-btn" onclick="toggleTheme()" aria-label="Theme">☾</button>
+<button class="pill-btn" onclick="toggleLang()">EN / 中文</button>
+</nav>
+</div></header>
+
 <main class="wrap">
 <section class="hero">
-<h1 lang="zh">想连啥，直接输入</h1><h1 lang="en">Type it. Connect.</h1>
-<p lang="zh">极简的跨平台终端、SSH、SFTP 与数据库工作台。macOS、Windows、Linux 同一套界面与操作，共享 Rust 内核。</p>
-<p lang="en">A minimal cross-platform terminal, SSH, SFTP and database workspace. One interface across macOS, Windows and Linux, sharing a Rust core.</p>
+<h1 lang="zh">想连啥，<em>直接输入</em>。</h1>
+<h1 lang="en">Type it. <em>Connect.</em></h1>
+<p lang="zh">极简的跨平台终端、SSH、SFTP 与数据库工作台。macOS、Windows、Linux 同一套界面与操作，共享 Rust 内核。不必先分类建连接，输完回车就连。</p>
+<p lang="en">A minimal cross-platform terminal, SSH, SFTP and database workspace. One interface across macOS, Windows and Linux, sharing a Rust core. No connection forms to fill in first — type it, press Enter, you're in.</p>
 <div class="cta">
-<a href="https://github.com/slove/tether/releases"><span lang="zh">免费下载</span><span lang="en">Download free</span></a>
-<a class="pro" href="https://www.creem.io/product/prod_6RtnNZGFulv5ljunpa8bYT"><span lang="zh">购买 Tether Pro 终身版</span><span lang="en">Buy Tether Pro Lifetime</span></a>
-<a href="https://www.creem.io/product/prod_52tU9B1RcSe3A9kn06W0ms"><span lang="zh">年度版</span><span lang="en">Annual plan</span></a>
+<a class="btn" href="#download"><span lang="zh">免费下载</span><span lang="en">Download free</span></a>
+<a class="btn pro" href="#pricing"><span lang="zh">升级 Tether Pro</span><span lang="en">Get Tether Pro</span></a>
+<span class="note">macOS · Windows · Linux</span>
 </div>
 <div class="shot"><img id="shot" src="screenshots/linux-light.png" alt="Tether"></div>
+<div class="shot-cap">
+<span lang="zh">侧边栏按本地 / 远程 / 传输 / 数据分组，状态栏实时显示延迟与资源占用。</span>
+<span lang="en">Sessions grouped by local / remote / transfer / data, with latency and resource usage in the status bar.</span>
+<span class="sp"></span><span>v0.1.9</span>
+</div>
 </section>
-<section class="grid">
-<div class="card"><h3 lang="zh">直接输入连接</h3><h3 lang="en">Direct-input connections</h3><p lang="zh">ssh 用户@主机、数据库连接串、本地路径，输完回车打开，不必先建连接。</p><p lang="en">ssh user@host, database URLs, local paths — press Enter and you're in.</p></div>
-<div class="card"><h3 lang="zh">SSH / SFTP / 数据库</h3><h3 lang="en">SSH / SFTP / Databases</h3><p lang="zh">指纹校验、多路复用一条连接、本地端口转发（ssh -L）；PostgreSQL、MySQL、SQLite，TLS 不降级。</p><p lang="en">Host-key verification, multiplexing and local port forwarding (ssh -L); PostgreSQL, MySQL, SQLite with no silent TLS downgrade.</p></div>
-<div class="card"><h3 lang="zh">分屏与广播</h3><h3 lang="en">Split panes &amp; broadcast</h3><p lang="zh">多窗格、广播同步输入、连接选择器、右键置顶与编辑。</p><p lang="en">Multiple panes, broadcast input, connection picker, pin and edit from the context menu.</p></div>
-<div class="card"><h3 lang="zh">明暗与 4K</h3><h3 lang="en">Themes &amp; 4K</h3><p lang="zh">明暗主题、冷暖配色、中英双语、高 DPI 抗锯齿、程序员等宽字体。</p><p lang="en">Light/dark themes, cool and warm palettes, bilingual UI, HiDPI anti-aliasing, programmer fonts.</p></div>
+
+<section class="sec">
+<div class="sec-head"><h2 lang="zh">直接输入</h2><h2 lang="en">Direct input</h2><span class="rule"></span></div>
+<div class="split">
+<div>
+<h3 lang="zh">不必先建连接</h3><h3 lang="en">No setup before connecting</h3>
+<p lang="zh">在侧边栏输入框里打一行，回车打开。SSH、SFTP、数据库连接串、本地路径、~/.ssh/config 别名都认。</p>
+<p lang="en">Type one line in the sidebar and press Enter. SSH, SFTP, database URLs, local paths and ~/.ssh/config aliases are all understood.</p>
+<p lang="zh">常用的保存下来，下次双击就开；同一台主机的终端、文件、数据库共用一条连接。</p>
+<p lang="en">Save the ones you use often and double-click to open. Terminal, files and database for one host share a single connection.</p>
+</div>
+<pre><span class="dim"># SSH</span>
+ssh deploy@server.example.com
+<span class="dim"># SFTP</span>
+sftp://deploy@server.example.com
+<span class="dim"># PostgreSQL / MySQL / SQLite</span>
+postgres://user@db.example.com:5432/app
+~/data/learn.db
+<span class="dim"># ~/.ssh/config alias</span>
+<span class="gold">prod-server</span></pre>
+</div>
+</section>
+
+<section class="sec" id="features">
+<div class="sec-head"><h2 lang="zh">功能</h2><h2 lang="en">Features</h2><span class="rule"></span></div>
+<div class="feats">
+<div class="feat"><h3 lang="zh">SSH，多路复用</h3><h3 lang="en">SSH, multiplexed</h3>
+<p lang="zh">终端、SFTP、监控共用一条 TCP。主机指纹首次确认、变更拦截；密码、私钥、ssh-agent、键盘交互 2FA、跳板机都支持。</p>
+<p lang="en">Terminal, SFTP and metrics share one TCP connection. Host-key confirmation on first use, changes blocked. Password, key, ssh-agent, keyboard-interactive 2FA and jump hosts supported.</p></div>
+<div class="feat"><h3 lang="zh">SFTP 双栏传输</h3><h3 lang="en">Dual-pane SFTP</h3>
+<p lang="zh">左右双栏、上传下载队列与进度、远程文件在线编辑保存，取消不留半成品。</p>
+<p lang="en">Side-by-side panes, queued uploads and downloads with progress, edit remote files in place. Cancelling never leaves half-written files.</p></div>
+<div class="feat"><h3 lang="zh">数据库工作区</h3><h3 lang="en">Database workspace</h3>
+<p lang="zh">PostgreSQL、MySQL、SQLite 直接查，表格化结果、流式截断。TLS 要求加密就绝不静默降级明文。</p>
+<p lang="en">Query PostgreSQL, MySQL and SQLite with tabular results and streaming truncation. When TLS is required, it never silently falls back to plaintext.</p></div>
+<div class="feat"><h3 lang="zh">分屏与广播</h3><h3 lang="en">Split panes &amp; broadcast</h3>
+<p lang="zh">一个标签多窗格，同一连接可开多个；广播同步输入到所有窗格，批量操作一次打完。</p>
+<p lang="en">Multiple panes per tab, the same connection in several panes, and broadcast input to all of them at once.</p></div>
+<div class="feat"><h3 lang="zh">Mosh 弱网不断线</h3><h3 lang="en">Mosh for rough networks</h3>
+<p lang="zh">UDP 状态同步，丢包、切网、合盖唤醒后会话还在。远端需装 mosh-server，失败明示报错、不降级 SSH。</p>
+<p lang="en">UDP state sync keeps the session alive through packet loss, network switches and sleep. Needs mosh-server on the remote; failures are reported, never silently downgraded to SSH.</p></div>
+<div class="feat"><h3 lang="zh">端口转发与细节</h3><h3 lang="en">Port forwarding &amp; polish</h3>
+<p lang="zh">本地转发 ssh -L、心跳保活、语法高亮、粘贴即执行确认；明暗主题、冷暖配色、4K 抗锯齿、程序员等宽字体。</p>
+<p lang="en">Local forwarding (ssh -L), keepalive, syntax highlighting, paste-to-run confirmation. Light/dark themes, cool and warm palettes, 4K anti-aliasing, programmer fonts.</p></div>
+</div>
+</section>
+
+<section class="sec">
+<div class="sec-head"><h2 lang="zh">界面一览</h2><h2 lang="en">The interface</h2><span class="rule"></span></div>
+<div class="grid2">
+<figure><div class="frame"><img id="shot-light" src="screenshots/linux-light.png" alt="Tether light"></div>
+<figcaption lang="zh">亮色主题</figcaption><figcaption lang="en">Light theme</figcaption></figure>
+<figure><div class="frame"><img id="shot-dark" src="screenshots/linux-dark.png" alt="Tether dark"></div>
+<figcaption lang="zh">暗色主题</figcaption><figcaption lang="en">Dark theme</figcaption></figure>
+</div>
+</section>
+
+<section class="sec" id="download">
+<div class="sec-head"><h2 lang="zh">下载</h2><h2 lang="en">Download</h2><span class="rule"></span>
+<a class="more" href="https://github.com/slove/tether/releases"><span lang="zh">全部版本 →</span><span lang="en">All releases →</span></a></div>
+<div class="dls">
+<div class="dl"><div class="os">macOS</div><div class="file">Tether-macOS.dmg</div>
+<p lang="zh">Universal 双架构，macOS 13 及以上。未公证，首次打开请右键点选「打开」。</p>
+<p lang="en">Universal build, macOS 13+. Not notarized — right-click and choose Open on first launch.</p>
+<a class="btn ghost" href="https://github.com/slove/tether/releases/latest/download/Tether-macOS.dmg"><span lang="zh">下载 DMG</span><span lang="en">Download DMG</span></a></div>
+<div class="dl"><div class="os">Windows</div><div class="file">Tether-Windows.zip</div>
+<p lang="zh">解压双击运行，无需安装运行时。未签名，SmartScreen 提示时选「仍要运行」。</p>
+<p lang="en">Unzip and run, no runtime to install. Unsigned — choose "Run anyway" if SmartScreen appears.</p>
+<a class="btn ghost" href="https://github.com/slove/tether/releases/latest/download/Tether-Windows.zip"><span lang="zh">下载 ZIP</span><span lang="en">Download ZIP</span></a></div>
+<div class="dl"><div class="os">Linux</div><div class="file">Tether-Linux.tar.gz</div>
+<p lang="zh">原生 GTK4 界面，需要 GTK 4.14 及以上。解压后运行 tether 即可。</p>
+<p lang="en">Native GTK4 interface, requires GTK 4.14+. Extract and run tether.</p>
+<a class="btn ghost" href="https://github.com/slove/tether/releases/latest/download/Tether-Linux.tar.gz"><span lang="zh">下载 tar.gz</span><span lang="en">Download tar.gz</span></a></div>
+</div>
+</section>
+
+<section class="sec" id="pricing">
+<div class="sec-head"><h2 lang="zh">价格</h2><h2 lang="en">Pricing</h2><span class="rule"></span></div>
+<div class="plans">
+<div class="plan">
+<div class="pl-name"><span lang="zh">免费版</span><span lang="en">Free</span></div>
+<div class="price"><span lang="zh">¥0</span><span lang="en">$0</span></div>
+<ul>
+<li lang="zh">最多保存 3 个会话</li><li lang="en">Save up to 3 sessions</li>
+<li lang="zh">本地终端与 SSH</li><li lang="en">Local terminal and SSH</li>
+<li lang="zh">基础 SFTP 传输</li><li lang="en">Basic SFTP transfers</li>
+<li lang="zh">直接输入连接</li><li lang="en">Direct-input connections</li>
+</ul>
+<div class="row"><a class="btn ghost" href="#download"><span lang="zh">免费下载</span><span lang="en">Download free</span></a></div>
+</div>
+<div class="plan pro">
+<div class="pl-name">Tether Pro<span class="badge"><span lang="zh">闭源收费</span><span lang="en">Paid, closed source</span></span></div>
+<div class="price"><span lang="zh">年度 / 终身</span><span lang="en">Annual / Lifetime</span></div>
+<ul>
+<li lang="zh">无限会话与多标签</li><li lang="en">Unlimited sessions and tabs</li>
+<li lang="zh">多分屏与广播</li><li lang="en">Split panes and broadcast</li>
+<li lang="zh">数据库工作区</li><li lang="en">Database workspace</li>
+<li lang="zh">SFTP 在线编辑、Mosh、端口转发</li><li lang="en">SFTP in-place editing, Mosh, port forwarding</li>
+<li lang="zh">授权码在应用内激活，价格见购买页</li><li lang="en">Activate with a license key in the app; see checkout for pricing</li>
+</ul>
+<div class="row">
+<a class="btn pro" href="https://www.creem.io/product/prod_6RtnNZGFulv5ljunpa8bYT"><span lang="zh">购买终身版</span><span lang="en">Buy Lifetime</span></a>
+<a class="btn ghost" href="https://www.creem.io/product/prod_52tU9B1RcSe3A9kn06W0ms"><span lang="zh">购买年度版</span><span lang="en">Buy Annual</span></a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="sec-head"><h2 lang="zh">说明</h2><h2 lang="en">Notes</h2><span class="rule"></span></div>
+<div class="notes">
+<p lang="zh"><b>Mosh：</b>远端需安装 mosh-server 且 UDP 60000–61000 可达。开启 Mosh 模式即走 UDP 状态同步，连接失败会明示报错，不会静默降级为普通 SSH。Mosh 不能与跳板机组合使用。</p>
+<p lang="en"><b>Mosh:</b> the remote needs mosh-server installed and UDP 60000–61000 reachable. Mosh mode uses UDP state sync; failures are reported up front, with no silent fallback to SSH. Mosh cannot be combined with a jump host.</p>
+<p lang="zh"><b>首次打开：</b>macOS 版未公证，请右键点选「打开」；Windows 版未签名，SmartScreen 提示时选「仍要运行」。</p>
+<p lang="en"><b>First launch:</b> the macOS build is not notarized — right-click and choose Open. The Windows build is unsigned — choose "Run anyway" if SmartScreen appears.</p>
+<p lang="zh"><b>闭源收费：</b>Tether 为闭源收费软件，公开仓库只提供安装包与主页，不含源码。免费版可长期使用，Pro 功能输授权码解锁。</p>
+<p lang="en"><b>Closed source:</b> Tether is paid, closed-source software. The public repository provides installers and this site only, no source code. The free tier is free to keep; Pro features unlock with a license key.</p>
+</div>
 </section>
 </main>
-<section class="grid" style="padding-top:0">
-<div class="card"><h3 lang="zh">说明</h3><h3 lang="en">Notes</h3><p lang="zh">支持 Mosh：远端需安装 mosh-server 且 UDP 60000-61000 可达，开启 Mosh 模式即走 UDP 状态同步，失败明示报错、不静默降级为 SSH。macOS 版未公证，首次打开请右键点选「打开」；Windows 版未签名，SmartScreen 提示时选「仍要运行」。</p><p lang="en">Mosh is supported: the remote needs mosh-server installed and UDP 60000-61000 reachable; Mosh mode uses UDP state sync and reports failures up front — no silent SSH fallback. The macOS build is not notarized — right-click and choose Open on first launch. The Windows build is unsigned — choose "Run anyway" if SmartScreen appears.</p></div>
-</section>
-<footer><div class="wrap">© 2026 Tether · <a href="https://github.com/slove/tether">github.com/slove/tether</a></div></footer>
+
+<footer><div class="wrap foot-in">
+<span>© 2026 Tether</span><span class="sp"></span>
+<a href="https://github.com/slove/tether">GitHub</a>
+<a href="https://github.com/slove/tether/releases"><span lang="zh">下载</span><span lang="en">Releases</span></a>
+<a href="#pricing">Tether Pro</a>
+</div></footer>
+
+<script>
+var en=false;
+function shots(){
+  var s=en?'-en':'';
+  var dark=document.documentElement.dataset.theme==='dark';
+  document.getElementById('shot').src='screenshots/linux-'+(dark?'dark':'light')+s+'.png';
+  document.getElementById('shot-light').src='screenshots/linux-light'+s+'.png';
+  document.getElementById('shot-dark').src='screenshots/linux-dark'+s+'.png';
+  document.getElementById('theme-btn').textContent=dark?'☀':'☾';
+}
+function toggleLang(){en=document.body.classList.toggle('en');document.documentElement.lang=en?'en':'zh-CN';shots()}
+function toggleTheme(){
+  var d=document.documentElement;
+  d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';shots();
+}
+var q=new URLSearchParams(location.search);
+document.documentElement.dataset.theme=q.get('theme')||
+  (window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+if(q.get('lang')==='en'){en=true;document.body.classList.add('en');document.documentElement.lang='en'}
+shots();
+</script>
 </body>
 </html>
